@@ -1,9 +1,12 @@
+# File ausiliari e temporanei di LaTeX
 *.aux
 *.bbl
 *.blg
-*.log
-*.out
-*.toc
-*.synctex.gz
 *.fls
 *.fdb_latexmk
+*.log
+*.toc
+*.synctex.gz
+*.out
+*.lof
+*.lot

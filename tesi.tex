@@ -186,7 +186,7 @@ Dalla definizione emerge chiaramente che il $\mathrm{VaR}$ è una misura di risc
 
 La proprietà di subadditività richiede che il rischio complessivo di un portafoglio non superi mai la somma dei rischi delle singole componenti, riflettendo il principio finanziario secondo cui la diversificazione riduce (o al più mantiene invariato) il rischio. Il $\mathrm{VaR}$, tuttavia, può violare questo principio: in alcune circostanze la probabilità congiunta di eventi sfavorevoli distinti supera il livello di confidenza $\alpha$, facendo emergere un rischio aggregato maggiore della somma dei singoli rischi.
 
-Per illustrare chiaramente questa anomalia, consideriamo un mercato semplificato con 6 possibili scenari $\omega_1, \dots, \omega_6$ e due titoli rischiosi $A$ e $B$, con un livello di confidenza fissato ad $\alpha = 0.05$. I payoff delle posizioni e le relative probabilità sono riassunti nella seguente tabella:
+Per illustrare chiaramente questa anomalia, consideriamo un mercato semplificato con 6 possibili scenari $\omega_1, \dots, \omega_6$ e due titoli rischiosi $A$ e $B$, con un livello di confidenza fissato ad $\alpha = 0.05$. Definiamo le perdite dei due titoli tramite i parametri $-a^2 < 0$ per $A$ e $-b^2 < 0$ per $B$. I payoff delle posizioni e le relative probabilità sono riassunti nella seguente tabella:
 
 \begin{table}[htbp]
 \centering
@@ -198,40 +198,40 @@ $\omega_1$ & $+1000$  & $+1000$  & $+2000$ & $0.82$ \\
 $\omega_2$ & $+1000$  & $0$      & $+1000$ & $0.04$ \\
 $\omega_3$ & $0$      & $+1000$  & $+1000$ & $0.04$ \\
 $\omega_4$ & $0$      & $0$      & $0$     & $0.02$ \\
-$\omega_5$ & $+1000$  & $-10000$ & $-9000$ & $0.04$ \\
-$\omega_6$ & $-10000$ & $+1000$  & $-9000$ & $0.04$ \\
+$\omega_5$ & $+1000$  & $-b^2$ & $1000 - b^2$ & $0.04$ \\
+$\omega_6$ & $-a^2$ & $+1000$  & $1000 - a^2$ & $0.04$ \\
 \hline
 \end{tabular}
 \caption{Distribuzione congiunta dei payoff per i titoli $A$, $B$ e per il portafoglio $A+B$.}
 \end{table}
 
-Analizziamo ora il calcolo del $\mathrm{VaR}_{0.05}$ per le singole posizioni e per il portafoglio aggregato:
+Supponendo che i parametri siano sufficientemente ampi da generare una perdita netta nello scenario peggiore ($a^2 > 1000$ e $b^2 > 1000$), analizziamo il calcolo del $\mathrm{VaR}_{0.05}$ per le singole posizioni e per il portafoglio aggregato:
 
 \begin{itemize}
-    \item {Titolo $A$:} la perdita severa di $-10000$ si verifica unicamente nello stato $\omega_6$, la cui probabilità è $P(\omega_6) = 0.04$. Poiché tale probabilità è inferiore al valore di soglia $\alpha = 0.05$, la perdita viene esclusa dal calcolo del quantile. Negli altri stati il titolo non subisce perdite ($A \ge 0$), di conseguenza si ha $\mathrm{VaR}_{0.05}(A) \le 0$.
+    \item {Titolo $A$:} la perdita severa di $-a^2 < 0$ si verifica unicamente nello stato $\omega_6$, la cui probabilità è $P(\omega_6) = 0.04$. Poiché tale probabilità è inferiore al valore di soglia $\alpha = 0.05$, la perdita viene esclusa dal calcolo del quantile. Negli altri stati il titolo non subisce perdite ($A \ge 0$), di conseguenza si ha $\mathrm{VaR}_{0.05}(A) \le 0$.
     
-    \item {Titolo $B$:} analogamente, la perdita di $-10000$ si manifesta solo nello scenario $\omega_5$ con probabilità $P(\omega_5) = 0.04 \le 0.05$. Negli stati restanti $B \ge 0$, per cui anche in questo caso $\mathrm{VaR}_{0.05}(B) \le 0$.
+    \item {Titolo $B$:} analogamente, la perdita di $-b^2 < 0$ si manifesta solo nello scenario $\omega_5$ con probabilità $P(\omega_5) = 0.04 \le 0.05$. Negli stati restanti $B \ge 0$, per cui anche in questo caso $\mathrm{VaR}_{0.05}(B) \le 0$.
     
-    \item {Portafoglio $A+B$:} aggregando le due posizioni, la perdita di $-9000$ si verifica se si realizza lo stato $\omega_5$ oppure lo stato $\omega_6$. La probabilità complessiva di incorrere in questa perdita è:
+    \item {Portafoglio $A+B$:} aggregando le due posizioni, una perdita netta si verifica se si realizza lo stato $\omega_5$ (pari a $b^2 -1000$) oppure lo stato $\omega_6$ (pari a $a^2 - 1000$). Poiché gli eventi $\omega_5$ e $\omega_6$ sono mutuamente esclusivi, la probabilità complessiva di incorrere in una perdita di portafoglio è:
     \[
-    P(A+B = -9000) = P(\omega_5) + P(\omega_6) = 0.04 + 0.04 = 0.08.
+    P(\text{Perdita su } A+B) = P(\omega_5) + P(\omega_6) = 0.04 + 0.04 = 0.08.
     \]
     Poiché $0.08 > 0.05$, la perdita entra ora nella coda critica di confidenza, ottenendo:
     \[
-    \mathrm{VaR}_{0.05}(A+B) = 9000.
+    \mathrm{VaR}_{0.05}(A+B) = \min(a^2 - 1000, \, b^2 - 1000) > 0.
     \]
 \end{itemize}
 
 Confrontando i risultati ottenuti:
 \[
-\mathrm{VaR}_{0.05}(A+B) = 9000 > 0 \ge \mathrm{VaR}_{0.05}(A) + \mathrm{VaR}_{0.05}(B).
+\mathrm{VaR}_{0.05}(A+B) > 0 \ge \mathrm{VaR}_{0.05}(A) + \mathrm{VaR}_{0.05}(B).
 \]
 
-La proprietà di subadditività risulta violata.
+Si nota chiaramente come la disuguaglianza di subaddittività venga violata indipendentemente dai valori specifici scelti per $a$ e $b$. Ciò conferma che la mancata coerenza del $\mathrm{VaR}$ non dipende dall'entità quantitativa dell'impatto economico delle perdite, bensì dalla concentrazione di probabilità negli eventi di coda disgiunti.
 Dal punto di vista economico, questo esempio mostra chiaramente un paradosso del $\mathrm{VaR}$: le due posizioni,
 considerate singolarmente, sembrano del tutto sicure al livello del $95\%$, 
-ma se vengono unite in portafoglio generano un requisito di capitale molto elevato ($9000$), 
-penalizzando la diversificazione del rischio.
+ma se vengono unite in portafoglio generano un requisito di capitale strettamente positivo ($\min\{a^2 - 1000, \, b^2 - 1000 \}$). 
+Invece di riconoscere il beneficio delle diversificazione, la misura penalizza l'aggregazione dei rischi, evidenziando una fondamentale incoerenza logica nella valutazione del capitale di riserva.
 \paragraph{Il VaR non evita necessariamente la perdita certa}
 
 Oltre a violare la subadditività, il $\mathrm{VaR}$ presenta un limite ancora più radicale dal punto di vista della razionalità economica: può non soddisfare nemmeno la condizione debole di assenza di perdita certa (\textit{avoiding sure loss}).
