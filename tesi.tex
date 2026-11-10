@@ -144,6 +144,16 @@ In secondo luogo, se provassimo a usare i quattro assiomi di Artzner su un insie
 Infine, se per caso l'insieme dei rischi è davvero uno spazio lineare, i due approcci coincidono perfettamente: la condizione di Walley riproduce in automatico tutti e quattro gli assiomi classici.
 \paragraph{Rappresentazione tramite scenari}
 Un'altra proprietà fondamentale derivante dal \textit{teorema dell'inviluppo superiore} è che una misura di rischio è coerente se e solo se può essere espressa come il caso peggiore rispetto a un insieme di previsioni o probabilità precise:
+
+Per comprendere appieno questa caratterizzazione, ricordiamo la definizione di previsione precisa coerente.
+\begin{definition}[Previsione precisa coerente]
+Sia $\mathcal{D}$ un insieme arbitrario di numeri aleatori limitati. Un'applicazione $P: \mathcal{D} \to \mathbb{R}$ è una \textbf{previsione coerente} su $\mathcal{D}$ se e solo se per ogni $n \in \mathbb{N}^+$, per ogni $Y_1, Y_2, \dots, Y_n \in \mathcal{D}$ e per ogni insieme di coefficienti reali $s_1, s_2, \dots, s_n \in \mathbb{R}$, il guadagno
+\[
+G = \sum_{i=1}^n s_i \big(Y_i - P(Y_i) \big)
+\]
+soddisfa la condizione $\sup G \ge 0$.    
+\end{definition}
+
 \begin{proposition}[Inviluppo superiore]
 Una misura di rischio $\mu$ su $D$ è coerente se e solo se esiste un insieme non vuoto $\mathcal{P}$ di previsioni precise coerenti su $D^*$ tale che:
 \[
