@@ -1,0 +1,323 @@
+\documentclass[12pt,a4paper,twoside,openright]{report}
+
+% --- Codifica e Lingua ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+
+% --- Margini e Pagina ---
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    top=30mm,
+    bottom=30mm,
+    inner=35mm,
+    outer=25mm,
+    bindingoffset=5mm,
+    heightrounded
+}
+
+% --- Pacchetti matematici ---
+\usepackage{amsmath, amssymb, amsthm}
+
+% --- Configurazione ambienti per teoremi e definizioni ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definizione}[chapter] % Numera le definizioni per capitolo (es. 1.1, 1.2)
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposizione}[chapter]
+\newtheorem{corollary}{Corollario}[chapter]
+% --- Interlinea ---
+\usepackage{setspace}
+\setstretch{1.2}
+
+% --- Personalizzazione Titolo Capitolo (senza "Capitolo X") ---
+\usepackage{titlesec}
+
+% Formato: [stile] {comando} [forma] {formato} {etichetta} {separatore} {codice prima}
+\titleformat{\chapter}[hang]
+{\normalfont\huge\bfseries} % Stile e dimensione del testo
+{\thechapter.}              % Mostra solo "1." invece di "Capitolo 1"
+{1em}                       % Spazio tra il numero e il titolo
+{}                          % Codice aggiuntivo prima del titolo
+\raggedbottom
+% Spaziatura: {comando} {sinistra} {sopra} {sotto}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+\begin{document}
+
+\chapter{Misure di Rischio}
+
+
+\paragraph{1.1. Cos'è una misura di rischio}
+
+Una misura di rischio quantifica una variabile aleatoria $X$, per la quale le realizzazioni
+sono 'rischiose' (ovvero possono portare a una perdita), con un numero reale $\mu (X)$. Il 
+numero $\mu (X)$ misura la rischiosità di $X$ e costituisce una base per 
+prendere decisioni riguardanti $X$.
+
+Dopo aver introdotto qualitativamente il concetto, possiamo ora formalizzare la nozione
+dal punto di vista matematico.
+
+\begin{definition}
+Dato un insieme $D$ di variabili aleatorie, una misura di rischio è una funzione $\mu \colon D \to \mathbb{R}$ che assegna a ogni posizione $X \in D$ un numero reale $\mu(X)$.
+\end{definition}
+Da un punto di vista comportamentale, un agente economico può interpretare $\mu (X)$
+come l'importo minimo che richiederebbe per coprirsi dal rischio $X$. Dunque più
+$X$ è rischioso, maggiore risulterà il valore di $\mu (X)$. Poichè ricevere una somma
+per farsi carico di $X$ equivale a vendere la posizione $-X$ per lo stesso importo, $\mu (X)$ può dunque essere
+inteso anche come il prezzo minimo di vendita (infimum selling price) per $-X$.
+
+Il segno di $\mu (X)$ ci permette di distinguere tra rischi desiderabili e non desiderabili. Infatti,
+$\mu (X) < 0$ significa che il soggetto è disposto a pagare per ricevere $X$, ovvero $X$ è desiderabile. Viceversa $\mu (X) > 0$ significa
+che il soggetto dovrebbe essere pagato per rischiare $X$.
+
+\paragraph{1.2 Misure di rischio e previsioni superiori}
+
+L'interpretazione comportamentale appena discussa coincide con la nozione di \textit{previsione superiore} $\bar{P}$ di $-X$, introdotta da Walley~\cite{walley1991statistical}.
+Dunque una misura di rischio risulta un caso particolare di previsione superiore:
+\begin{equation}\label{eq:rischio_previsione}
+\mu(X) = \bar{P}(-X)
+\end{equation}
+La relazione \eqref{eq:rischio_previsione} evidenzia la corrispondenza tra l'interpretazione comportamentale delle misure di rischio e le previsioni superiori; risulta quindi naturale associare alle misure di rischio le medesime nozioni di consistenza.
+
+\begin{definition}[Consistenza per previsioni superiori]
+Dato un insieme non vuoto di variabili aleatorie $D$, un'applicazione $\bar{P} \colon D \to \mathbb{R}$ è una previsione superiore che \textbf{evita la perdita certa} (o \textit{consistente}) se, per ogni $n \in \mathbb{N}$, per ogni scelta di $X_1, \dots, X_n \in D$ e per ogni scalare non negativo $s_1, \dots, s_n \ge 0$, si ha:
+\[
+\sup \sum_{i=1}^n s_i \bigl( \bar{P}(X_i) - X_i \bigr) \ge 0.
+\]
+\end{definition}
+
+In uno schema di scommesse, la quantità $\bar{g}(X_i) = \bar{P}(X_i) - X_i$ rappresenta il guadagno marginale derivante dalla vendita di $X_i$ al prezzo $\bar{P}(X_i)$. La condizione di assenza di perdita certa impone che nessuna combinazione lineare a coefficienti non negativi di tali guadagni generi una perdita certa strettamente positiva.
+
+Ciò nonostante, questa condizione risulta troppo debole: infatti, non impedisce che si verifichi $\bar{P}(X) > \sup X$, il che, pur non essendo irrazionale per il venditore, è irrazionale per l'acquirente. Si richiede quindi che la previsione soddisfi la nozione più forte di \textit{coerenza}.
+
+\begin{definition}[Previsioni superiori coerenti]
+Dato un insieme non vuoto di variabili aleatorie $D$, un'applicazione $\bar{P} \colon D \to \mathbb{R}$ è una \textit{previsione superiore coerente} se, per ogni $n \in \mathbb{N}$, per ogni $X_0, X_1, \dots, X_n \in D$ e per ogni scalare non negativo $s_0, s_1, \dots, s_n \ge 0$, definito
+\[
+\bar{G} = \sum_{i=1}^n s_i \bigl( \bar{P}(X_i) - X_i \bigr) - s_0 \bigl( \bar{P}(X_0) - X_0 \bigr)
+\]
+risulta che $\sup \bar{G} \ge 0$.
+\end{definition}
+
+La coerenza include la possibilità che lo scommettitore sia vincolato (se $s_0 > 0$) a comprare una variabile $X_0$ al prezzo $\bar{P}(X_0)$. Questa regola evita distorsioni e garantisce in particolare $\bar{P}(X) \le \sup X$.
+
+Possiamo ora trasferire tali risultati alle misure di rischio sfruttando la relazione \eqref{eq:rischio_previsione}. Poiché $\mu(X) = \bar{P}(-X)$, la previsione superiore $\bar{P}$ opera sull'insieme dei rischi cambiati di segno, definito da:
+\[
+D^* = \{ -X : X \in D \}
+\]
+
+\begin{definition}[Assenza di perdita certa per misure di rischio]
+Dato un insieme di variabili aleatorie $D$, una misura di rischio $\mu \colon D \to \mathbb{R}$ \textit{evita la perdita certa} se esiste una previsione superiore che evita la perdita certa $\bar{P}$ definita su $D^*$ tale che:
+\[
+\mu(X) = \bar{P}(-X), \quad \forall X \in D.
+\]
+\end{definition}
+
+\begin{definition}[Coerenza per le misure di rischio]
+Dato un insieme di variabili aleatorie $D$, una misura di rischio $\mu \colon D \to \mathbb{R}$ è \textit{coerente} su $D$ se esiste una previsione superiore coerente $\bar{P}$ definita su $D^*$ tale che:
+\[
+\mu(X) = \bar{P}(-X), \quad \forall X \in D.
+\]
+\end{definition}
+
+\paragraph{Misure coerenti su spazi lineari}
+Nella letteratura classica (a partire da Artzner et al.~\cite{artzner1999coherent}), una misura di rischio coerente viene definita richiedendo che l'insieme dei rischi sia uno spazio lineare $\mathcal{L}$ contenente le costanti reali e imponendo quattro assiomi:
+\begin{itemize}
+    \item \textbf{Invarianza per traslazione (T):} $\mu(X + \alpha) = \mu(X) - \alpha, \quad \forall \alpha \in \mathbb{R}$;
+    \item \textbf{Omogeneità positiva (PH):} $\mu(\lambda X) = \lambda \mu(X), \quad \forall \lambda \ge 0$;
+    \item \textbf{Monotonia (M):} Se $X \le Y$, allora $\mu(Y) \le \mu(X)$;
+    \item \textbf{Subadditività (S):} $\mu(X + Y) \le \mu(X) + \mu(Y)$.
+\end{itemize}
+
+Il legame tra i due approcci è sancito dal seguente risultato di equivalenza:
+
+\begin{proposition}[Equivalenza su spazi lineari]
+Sia $\mathcal{L}$ uno spazio lineare contenente le costanti reali. Una misura di rischio $\mu \colon \mathcal{L} \to \mathbb{R}$ soddisfa gli assiomi (T, PH, M, S) se e solo se esiste una previsione superiore coerente $\bar{P}$ su $\mathcal{L}$ tale che $\mu(X) = \bar{P}(-X)$ per ogni $X \in \mathcal{L}$.
+\end{proposition}
+
+Questo risultato ci mostra perché l'approccio con le previsioni imprecise è una vera e propria generalizzazione del metodo classico di Artzner:
+
+In primo luogo, la teoria classica richiede che i rischi formino uno spazio vettoriale. Questo serve perché gli assiomi devono poter fare somme come $X+Y$ o moltiplicazioni come $\lambda X$. Nella realtà però un portafoglio non ha quasi mai questa struttura: ad esempio, un investitore potrebbe non poter vendere allo scoperto o non voler acquistare quantità arbitrarie di un titolo. Con le previsioni imprecise, invece, l'insieme $D$ può essere assolutamente qualsiasi cosa: anche un insieme di tre soli titoli slegati tra loro. Le somme e le combinazioni non le facciamo dentro $D$, ma solo nei possibili guadagni dello scommettitore.
+
+In secondo luogo, se provassimo a usare i quattro assiomi di Artzner su un insieme qualsiasi, non basterebbero a evitare paradossi. Per esempio, se il nostro insieme contenesse un solo rischio $X$ e decidessimo di assegnargli una misura assurda, tipo $\mu(X) = 1000$ (molto più grande della perdita peggiore possibile), i quattro assiomi non ci direbbero nulla e risulterebbero formalmente rispettati. La definizione di Walley basata sulle scommesse coerenti invece impedisce da subito queste assurdità, imponendo che la misura non superi mai la perdita massima.
+
+Infine, se per caso l'insieme dei rischi è davvero uno spazio lineare, i due approcci coincidono perfettamente: la condizione di Walley riproduce in automatico tutti e quattro gli assiomi classici.
+\paragraph{Rappresentazione tramite scenari}
+Un'altra proprietà fondamentale derivante dal \textit{teorema dell'inviluppo superiore} è che una misura di rischio è coerente se e solo se può essere espressa come il caso peggiore rispetto a un insieme di previsioni o probabilità precise:
+\begin{proposition}[Inviluppo superiore]
+Una misura di rischio $\mu$ su $D$ è coerente se e solo se esiste un insieme non vuoto $\mathcal{P}$ di previsioni precise coerenti su $D^*$ tale che:
+\[
+\mu(X) = \sup_{P \in \mathcal{P}} P(-X), \quad \forall X \in D.
+\]
+\end{proposition}
+Dal punto di vista pratico, ogni $P \in \mathcal{P}$ può essere interpretato come uno \textit{scenario} di mercato. La misura coerente seleziona l'aspettativa di perdita nello scenario peggiore, fornendo una giustificazione teorica a metodi industriali come il sistema di margini SPAN e le tecniche di stress test.
+\chapter{VaR}
+
+Il \textit{VaR} (Value-at-Risk) è una misura di rischio molto popolare la quale non è sempre coerente in quando non è subaddittiva.
+Nella realtà però, in certi casi, non vale neanche la condizione più debole di assenza di perdita certa, rendendolo una misura di rischio non applicabile in certi contesti.
+Partiamo definendo formalmente il $VaR_\alpha$ (si veda Artzner et al.~\cite{artzner1999coherent} e Pelessoni e Vicig~\cite{pelessoni_vicig_2003_imprecise}).
+\begin{definition}
+    Sia $X$ una variabile aleatoria dotata di distribuzione di probabilità $P$. Lo scalare q è il quantile di ordine $\alpha$ per $X$ se:
+\[
+\ P(X < q)\le \alpha \le P(X\le q)
+\]
+Definiamo quindi
+\[
+q_\alpha^+(X) = \inf \{ x : P(X \le x) > \alpha \}\]
+\[
+\ \mathrm{VaR}_\alpha (X) = -q_\alpha ^+ (X)
+\]
+\end{definition}
+
+Poiché la variabile $X$ rappresenta il payoff netto della posizione (in cui i valori negativi indicano perdite), il quantile $q_\alpha^+(X)$ per valori ridotti di $\alpha$ assume tipicamente segno negativo. Di conseguenza, il segno meno nella definizione garantisce che il $\mathrm{VaR}$ sia espresso come una quantità positiva, quantificando l'entità monetaria della perdita potenziale.
+
+Dalla definizione emerge chiaramente che il $\mathrm{VaR}$ è una misura di rischio quantilica; esso non fornisce quindi alcuna informazione sull'entità dei valori di $X$ inferiori a $q_\alpha^+$, consentendo unicamente di stabilire che la loro probabilità complessiva è limitata superiormente da $\alpha$.
+\paragraph{Il VaR viola la subadditività}
+
+La proprietà di subadditività richiede che il rischio complessivo di un portafoglio non superi mai la somma dei rischi delle singole componenti, riflettendo il principio finanziario secondo cui la diversificazione riduce (o al più mantiene invariato) il rischio. Il $\mathrm{VaR}$, tuttavia, può violare questo principio: in alcune circostanze la probabilità congiunta di eventi sfavorevoli distinti supera il livello di confidenza $\alpha$, facendo emergere un rischio aggregato maggiore della somma dei singoli rischi.
+
+Per illustrare chiaramente questa anomalia, consideriamo un mercato semplificato con 6 possibili scenari $\omega_1, \dots, \omega_6$ e due titoli rischiosi $A$ e $B$, con un livello di confidenza fissato ad $\alpha = 0.05$. I payoff delle posizioni e le relative probabilità sono riassunti nella seguente tabella:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ccccc}
+\hline
+Stato & $A$ & $B$ & $A+B$ & Probabilità $P$ \\
+\hline
+$\omega_1$ & $+1000$  & $+1000$  & $+2000$ & $0.82$ \\
+$\omega_2$ & $+1000$  & $0$      & $+1000$ & $0.04$ \\
+$\omega_3$ & $0$      & $+1000$  & $+1000$ & $0.04$ \\
+$\omega_4$ & $0$      & $0$      & $0$     & $0.02$ \\
+$\omega_5$ & $+1000$  & $-10000$ & $-9000$ & $0.04$ \\
+$\omega_6$ & $-10000$ & $+1000$  & $-9000$ & $0.04$ \\
+\hline
+\end{tabular}
+\caption{Distribuzione congiunta dei payoff per i titoli $A$, $B$ e per il portafoglio $A+B$.}
+\end{table}
+
+Analizziamo ora il calcolo del $\mathrm{VaR}_{0.05}$ per le singole posizioni e per il portafoglio aggregato:
+
+\begin{itemize}
+    \item {Titolo $A$:} la perdita severa di $-10000$ si verifica unicamente nello stato $\omega_6$, la cui probabilità è $P(\omega_6) = 0.04$. Poiché tale probabilità è inferiore al valore di soglia $\alpha = 0.05$, la perdita viene esclusa dal calcolo del quantile. Negli altri stati il titolo non subisce perdite ($A \ge 0$), di conseguenza si ha $\mathrm{VaR}_{0.05}(A) \le 0$.
+    
+    \item {Titolo $B$:} analogamente, la perdita di $-10000$ si manifesta solo nello scenario $\omega_5$ con probabilità $P(\omega_5) = 0.04 \le 0.05$. Negli stati restanti $B \ge 0$, per cui anche in questo caso $\mathrm{VaR}_{0.05}(B) \le 0$.
+    
+    \item {Portafoglio $A+B$:} aggregando le due posizioni, la perdita di $-9000$ si verifica se si realizza lo stato $\omega_5$ oppure lo stato $\omega_6$. La probabilità complessiva di incorrere in questa perdita è:
+    \[
+    P(A+B = -9000) = P(\omega_5) + P(\omega_6) = 0.04 + 0.04 = 0.08.
+    \]
+    Poiché $0.08 > 0.05$, la perdita entra ora nella coda critica di confidenza, ottenendo:
+    \[
+    \mathrm{VaR}_{0.05}(A+B) = 9000.
+    \]
+\end{itemize}
+
+Confrontando i risultati ottenuti:
+\[
+\mathrm{VaR}_{0.05}(A+B) = 9000 > 0 \ge \mathrm{VaR}_{0.05}(A) + \mathrm{VaR}_{0.05}(B).
+\]
+
+La proprietà di subadditività risulta violata.
+Dal punto di vista economico, questo esempio mostra chiaramente un paradosso del $\mathrm{VaR}$: le due posizioni,
+considerate singolarmente, sembrano del tutto sicure al livello del $95\%$, 
+ma se vengono unite in portafoglio generano un requisito di capitale molto elevato ($9000$), 
+penalizzando la diversificazione del rischio.
+\paragraph{Il VaR non evita necessariamente la perdita certa}
+
+Oltre a violare la subadditività, il $\mathrm{VaR}$ presenta un limite ancora più radicale dal punto di vista della razionalità economica: può non soddisfare nemmeno la condizione debole di assenza di perdita certa (\textit{avoiding sure loss}).
+
+Per dimostrare in modo formale questa eventualità, consideriamo il seguente esempio.
+
+Sia $\mathbb{P}$ una partizione finita di stati del mondo i cui elementi (atomi incompatibili ed esaustivi) sono $e_1, \dots, e_n$. Denotando con $|e_i|$ la funzione indicatrice dell'evento $e_i$ (che vale $1$ se $e_i$ si verifica e $0$ altrimenti), sia l'insieme delle posizioni di rischio definito da:
+\[
+\mathcal{D} = \{ X_i : X_i = -|e_i|, \; i = 1, \dots, n \}.
+\]
+Assegniamo quindi una distribuzione di probabilità su $\mathbb{P}$ tale che:
+\[
+P(X_i = -1) = P(e_i) = p_i > 0, \quad \text{con } \sum_{i=1}^n p_i = 1.
+\]
+Ciascun rischio $X_i$ comporta quindi una perdita unitaria ($X_i = -1$) se si realizza l'evento $e_i$, e nessun guadagno o perdita ($X_i = 0$) in tutti gli altri casi.
+
+Calcoliamo ora il $\mathrm{VaR}_\alpha$ per ogni singola posizione $X_i$. Dalla definizione 2.1 discende direttamente che:
+\begin{itemize}
+    \item Se $\alpha \ge p_i$, la probabilità che $X_i \le -1$ non supera $\alpha$, per cui il quantile critico è pari a $0$ e si ottiene:
+    \[
+    \mathrm{VaR}_\alpha(X_i) = 0.
+    \]
+    \item Se invece $0 < \alpha < p_i$, la perdita entra nella coda di significatività e il $\mathrm{VaR}$ rileva il rischio, dando:
+    \[
+    \mathrm{VaR}_\alpha(X_i) = 1.
+    \]
+\end{itemize}
+
+Supponiamo ora che il livello di confidenza scelto sia sufficientemente elevato da superare la probabilità massima tra i singoli atomi:
+\[
+\alpha \ge \max \{ p_1, \dots, p_n \}.
+\]
+In questa circostanza, per ciascun rischio vale $\mathrm{VaR}_\alpha(X_i) = 0$: la misura considera tutte le singole posizioni totalmente prive di rischio.
+
+Verifichiamo se in questo contesto viene rispettata la condizione di assenza di perdita certa. Ricordiamo che la nozione generale di assenza di perdita certa (Definizione 1.2) richiede che per una generica
+posizione $Y$, il guadagno marginale derivante dalla vendita al prezzo $\bar{P}(Y)$ sia espresso dalla differenza $\bar{P}(Y) - Y$.
+
+Nel caso delle misure di rischio il $\mathrm{VaR}_{\alpha}(X_i)$ definisce il prezzo di vendita per la posizione invertita di segno, $Y_i = -X_i$, da cui $\bar{P}(-X_i) = \mathrm{VaR}_{\alpha}(X_i)$. Di conseguenza il guadagno marginale della singola posizione $X_i$ si ottiene sostituendo $Y_i = -X_i$ nella definizione generale:
+\[
+\bar{G}_i =\bigl( \bar{P}(-X_i) - (-X_i)\bigr) = \bigl(\mathrm{VaR}_{\alpha}(X_i) + X_i\bigr)
+\]
+Per non incorrere in perdita certa, per ogni scelta di pesi $s_1, \dots, s_n \ge 0$ il guadagno marginale complessivo
+\[
+\bar{G} = \sum_{i=1}^n s_i \bigl( \mathrm{VaR}_\alpha(X_i) + X_i \bigr)
+\]
+deve soddisfare $\sup \bar{G} \ge 0$.
+
+Scegliamo come pesi $s_1 = \dots = s_n = 1$. Poiché $\mathrm{VaR}_\alpha(X_i) = 0$ per ogni $i$, il guadagno complessivo diventa:
+\[
+\bar{G} = \sum_{i=1}^n \bigl( 0 + X_i \bigr) = \sum_{i=1}^n (-|e_i|) = - \sum_{i=1}^n |e_i|.
+\]
+Dato che gli eventi $e_1, \dots, e_n$ formano una partizione, in ogni stato del mondo esattamente uno tra essi si verificherà. Di conseguenza, la somma delle funzioni indicatrici è costantemente uguale a $1$ su tutto lo spazio:
+\[
+\sum_{i=1}^n |e_i| = 1 \implies \bar{G} = -1 < 0.
+\]
+Poiché la variabile $\bar{G}$ è strettamente negativa in ogni possibile stato del mondo, si ha $\sup \bar{G} = -1 < 0$. 
+
+Ciò dimostra che, per $\alpha \ge \max \{ p_1, \dots, p_n \}$, il $\mathrm{VaR}_\alpha$ genera una perdita certa: un operatore o un'autorità di vigilanza che accetta di coprire questi rischi sulla base del $\mathrm{VaR}$ subirebbe una perdita sicura e garantita pari a $1$, indipendentemente da quale stato del mondo si verifichi.
+
+\paragraph{Condizioni di assenza di perdita certa per il VaR}
+
+L'esempio precedente ha mostrato che il VaR può, in certi casi particolari,
+incorrere in perdita certa. Risulta quindi fondamentale stabilire sotto quali condizioni possiamo 
+essere certi che tale problema non si verifichi. 
+A questo scopo, il seguente risultato, formulato da Pelessoni e Vicig~\cite{pelessoni_vicig_2003_imprecise} fornisce una condizione sufficiente affichè il VaR eviti una perdita certa.
+
+
+\begin{proposition}
+Sia $\mathcal{D} = \{X_i\}_{i \in I}$ un insieme di numeri aleatori limitati, dove ciascun $X_i$ è definito sulla propria partizione $\mathbb{P}_i$.
+Sia $\mathbb{P} = \bigwedge_{i \in I} \mathbb{P}_i$ la partizione prodotto formata dagli eventi elementari $\omega = \bigwedge_{i \in I} (X_i = x_i) \neq \emptyset$ dotata di distribuzione di probabilità $P$, e sia fissato un livello $\alpha \in (0,1)$. Se esiste un evento elementare $\omega \in \mathbb{P}$ tale che 
+\[
+0 < \alpha < \inf_{i \in I} P(X_i \le X_i(\omega)),
+\]
+allora la misura $VaR_\alpha$ evita la perdita certa su $\mathcal{D}$
+\end{proposition}
+Nel caso in cui la partizione degli stati possibili sia finita, dalla Proposizione precedente discende una regola particolarmente semplice che prescinde dalla conoscenza delle singole probabilità.
+\begin{corollary}
+Se la partizione $\mathbb{P}$ è finita e ha cardinalità $m$, allora $\mathrm{VaR}_\alpha$ evita la perdita certa per ogni livello di confidenza
+\[
+\alpha < \frac{1}{m}.
+\]
+\end{corollary}
+\paragraph{Interpretazione finanziaria e dipendenza logica negativa}
+
+I risultati appena esposti permettono di trarre alcune importanti considerazioni pratiche ed economiche sul funzionamento del $\mathrm{VaR}$:
+
+\begin{itemize}
+    \item \textbf{La soglia effettiva di confidenza:} mentre il Corollario fornisce una soglia prudenziale pari a $1/m$ senza richiedere informazioni probabilistiche, conoscendo le distribuzioni dei titoli la soglia critica su $\alpha$ data dalla Proposizione precedente è in genere molto più elevata. Ciò significa che nei mercati ordinari il $\mathrm{VaR}$ evita la perdita certa per quasi tutti i livelli comunemente utilizzati (come $\alpha = 0.05$ o $\alpha = 0.01$).
+    
+    \item \textbf{La condizione di fallimento (dipendenza logica negativa):} affinché il $\mathrm{VaR}$ incorra in una perdita certa, è matematicamente necessario che sia impossibile che tutti i titoli realizzino congiuntamente i loro esiti più favorevoli. Tra i titoli deve cioè sussistere una particolare \textit{dipendenza logica negativa}: i massimi guadagni si escludono a vicenda, mentre non vi è alcun vincolo che impedisca alle perdite peggiori di manifestarsi simultaneamente. Dal punto di vista della gestione di portafoglio, questa situazione rappresenta l'antitesi di una sana strategia di diversificazione (in cui si vorrebbe evitare la concentrazione delle perdite, non quella dei guadagni).
+    
+    \item \textbf{Prudenza e vincoli normativi:} una maggiore prudenza nella stima del rischio (ovvero la scelta di un $\alpha$ più piccolo) facilita sia l'accantonamento di capitale a riserva sia il rispetto della condizione di assenza di perdita certa. Tuttavia, poiché nella prassi bancaria e regolamentare il livello $\alpha$ viene imposto rigidamente dall'esterno (ad esempio negli Accordi di Basilea), nessun parametro fissato a priori può garantire in assoluto che il $\mathrm{VaR}$ eviti la perdita certa per qualsiasi portafoglio complesso.
+\end{itemize}
+
+
+\nocite{*}
+\bibliographystyle{unsrt} 
+\bibliography{bibliografia}
+\end{document}
