@@ -101,6 +101,21 @@ risulta che $\sup \bar{G} \ge 0$.
 
 La coerenza include la possibilità che lo scommettitore sia vincolato (se $s_0 > 0$) a comprare una variabile $X_0$ al prezzo $\bar{P}(X_0)$. Questa regola evita distorsioni e garantisce in particolare $\bar{P}(X) \le \sup X$.
 
+\begin{proof}[Estremo superiore per $\bar{P}(X)$]
+
+Per mostrare la validità di tale proprietà, consideriamo un generico rischio $X_0 = X\in D$ e
+supponiamo per assurdo che $\bar{P}(X_0) > \sup X_0$. Possiamo quindi scrivere $\bar{P}(X_0) = \sup X_0 + \delta$ con $\delta > 0$.
+
+Calcoliamo il guadagno marginale per la posizione $X_0$ scegliendo $s_0 > 0$:
+\[
+\bar{G}_0 = -s_0 \bigl( \bar{P}(X_0) - X_0 \bigr) = -s_0 (\sup X_0 + \delta - X_0) = s_0 (X_0 - \sup X_0 - \delta)
+\]
+Passando all'estremo superiore, si ottiene:
+\[
+\sup \bar{G}_0 = \sup \bigl( s_0 (X_0 - \sup X_0 - \delta) \bigr) = s_0 (\sup X_0 - \sup X_0 - \delta) = -s_0 \delta
+\]
+Poiché $s_0 > 0$ e $\delta > 0$, risulta $\sup \bar{G}_0 = -s_0 \delta < 0$, il che contraddice la condizione di coerenza ($\sup \bar{G} \ge 0$). Si conclude pertanto che $\bar{P}(X_0) \le \sup X_0$. \qed
+\end{proof}
 Possiamo ora trasferire tali risultati alle misure di rischio sfruttando la relazione \eqref{eq:rischio_previsione}. Poiché $\mu(X) = \bar{P}(-X)$, la previsione superiore $\bar{P}$ opera sull'insieme dei rischi cambiati di segno, definito da:
 \[
 D^* = \{ -X : X \in D \}
