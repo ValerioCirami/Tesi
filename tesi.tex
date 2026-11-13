@@ -114,7 +114,7 @@ Passando all'estremo superiore, si ottiene:
 \[
 \sup \bar{G}_0 = \sup \bigl( s_0 (X_0 - \sup X_0 - \delta) \bigr) = s_0 (\sup X_0 - \sup X_0 - \delta) = -s_0 \delta
 \]
-Poiché $s_0 > 0$ e $\delta > 0$, risulta $\sup \bar{G}_0 = -s_0 \delta < 0$, il che contraddice la condizione di coerenza ($\sup \bar{G} \ge 0$). Si conclude pertanto che $\bar{P}(X_0) \le \sup X_0$. \qed
+Poiché $s_0 > 0$ e $\delta > 0$, risulta $\sup \bar{G}_0 = -s_0 \delta < 0$, il che contraddice la condizione di coerenza ($\sup \bar{G} \ge 0$). Si conclude pertanto che $\bar{P}(X_0) \le \sup X_0$.
 \end{proof}
 Possiamo ora trasferire tali risultati alle misure di rischio sfruttando la relazione \eqref{eq:rischio_previsione}. Poiché $\mu(X) = \bar{P}(-X)$, la previsione superiore $\bar{P}$ opera sull'insieme dei rischi cambiati di segno, definito da:
 \[
@@ -340,6 +340,39 @@ I risultati appena esposti permettono di trarre alcune importanti considerazioni
     
     \item \textbf{Prudenza e vincoli normativi:} una maggiore prudenza nella stima del rischio (ovvero la scelta di un $\alpha$ più piccolo) facilita sia l'accantonamento di capitale a riserva sia il rispetto della condizione di assenza di perdita certa. Tuttavia, poiché nella prassi bancaria e regolamentare il livello $\alpha$ viene imposto rigidamente dall'esterno (ad esempio negli Accordi di Basilea), nessun parametro fissato a priori può garantire in assoluto che il $\mathrm{VaR}$ eviti la perdita certa per qualsiasi portafoglio complesso.
 \end{itemize}
+
+\chapter{Pari-Mutuel Model}
+
+Nei capitoli precedenti abbiamo analizzato le proprietà generali delle previsioni superiori $\bar{P}(X)$ definite su insiemi di variabili aleatorie $X$, mostrando come esse consentano di caratterizzare la coerenza e l'assenza di perdita certa delle misure di rischio tramite la relazione $\mu(X) = \bar{P}(-X)$. Per costruire concretamente una misura di rischio coerente, occorre tuttavia disporre di un modello operativo per assegnare tali previsioni superiori.
+
+Un punto di partenza naturale consiste nel restringere l'attenzione agli eventi, identificando ciascun evento $A$ con la rispettiva variabile aleatoria indicatrice $I_A$ (che assume valore $1$ se $A$ si verifica e $0$ altrimenti). In questo modo, la previsione superiore valutata su $I_A$ definisce una \textit{probabilità superiore} $\bar{P}(A) = \bar{P}(I_A)$ ~\cite{walley1991statistical}, la quale può essere successivamente estesa a variabili aleatorie più generali.
+
+Uno dei metodi più intuitivi e diffusi per definire una probabilità superiore a partire da una distribuzione di probabilità precisa $P_0$ è il \textit{pari-mutuel model} (PMM). Per introdurlo, si consideri $P_0(A)$ come il \textit{prezzo equo} di una scommessa sull'evento $A$ che paga $1$ unità se $A$ si verifica e $0$ altrimenti (ovvero restituisce proprio l'indicatore $I_A$)...
+Il pari-mutuel model ($PMM$), formalizza un metodo intuitivo e ampiamente utilizzato per assegnare una probabilità superiore 
+a partire da una distribuzione di probabilità precisa $P_0$. Per introdurlo, si consideri $P_0(A)$ come il $prezzo equo$ di una scommessa sull'evento $A$ che paga 1 unità se $A$ si verifica e 0 altrimenti(ovvero restituisce l'indicatore $I_A$).
+In un gioco equo, il guadagno dello scommettitore è $G=I_A - P_0(A)$, mentre quello della controparte è $G_H = P_0(A)-I_A$, con valore atteso nullo per entrambi.
+Nella pratica, tuttavia, il bookmaker non accetta scommesse eque, ma esige un margine di guadagno atteso positivo. Ciò si ottiene in due modi equivalenti:
+\begin{itemize}
+    \item \textbf{Maggiorazione del prezzo: } si aumenta il prezzo pagato dallo scommettitore moltiplicando $P_0(A)$ per un fattore $(1+ \delta)$, dove $\delta > 0$ rappresenta la costante di caricamento, lasciando invariata la vincita unitaria. Il guadagno del banco diventa $\bar{G}_H = (1+\delta)P_0(A) - I_A$.
+    \item \textbf{Riduzione della vincita: } si mantiene invariato il prezzo ma si trattiene una commissione $\tau \in (0,1)$, pagando una vincita ridotta pari a $(1-\tau)I_A$.
+\end{itemize}
+A meno di un fattore di scala $(1-\tau)$, i due approcci sono matematicamente equivalenti ponendo $\delta = \tau/(1-\tau)$ (ovvero $\tau = \delta/(1+\delta)$).
+Dal punto di vista della teoria delle probabilità imprecise, la probabilità superiore $\overline{P}$ così definita soddisfa la condizione di \textit{avoiding sure loss} (evita perdite certe), poiché domina la probabilità additiva di partenza $P_0$ ($\overline{P}(A) \ge P_0(A)$ per ogni $A$). Pertanto, uno scommettitore non può costruire un sistema di scommesse semplici (``vincenti'') che gli garantisca un profitto certo contro il banco.
+
+Tuttavia, $\overline{P}$ risulta \textit{incoerente} qualora esista un evento $A$ tale che $P_0(A) > 1 - \tau$, poiché in tal caso si otterrebbe $\overline{P}(A) > 1$. In una simile circostanza, puntare sull'evento $A$ comporterebbe una perdita certa per lo scommettitore (e nei mercati reali, come gli ippodromi, la pressione delle puntate sugli altri esiti tenderebbe naturalmente a far scendere il prezzo $\overline{P}(A)$ al di sotto di $1$). Per garantire formalmente la coerenza matematica del modello, si ridefinisce quindi la probabilità superiore del PMM troncandone il valore superiore a $1$:
+\[
+    \overline{P}(A) = \min\big\{(1 + \delta)P_0(A), \, 1\big\}.
+\]
+
+Per verificare che tale funzione $\overline{P}$ sia effettivamente coerente quando definita sui sottoinsiemi $A$ di uno spazio finito $\Omega = \{\omega_1, \dots, \omega_n\}$, è sufficiente osservare che essa coincide con l'inviluppo superiore di una famiglia di distribuzioni di probabilità additive $P$. Nello specifico, considerando tutti i possibili ordinamenti $\omega_1, \dots, \omega_n$ degli elementi di $\Omega$, ciascuna distribuzione $P$ della classe si costruisce assegnando:
+\[
+    P(\{\omega_j\}) = 
+    \begin{cases} 
+        (1 + \delta)P_0(\{\omega_j\}) & \text{per } j < m, \\ 
+        0 & \text{per } j \ge m,
+    \end{cases}
+\]
+dove $m \in \{1, \dots, n\}$ rappresenta l'indice di soglia in corrispondenza del quale la somma cumulativa delle probabilità maggiorate raggiunge l'unità. Massimizzando su tutti i possibili ordinamenti di $\Omega$ (ovvero collocando gli elementi di $A$ nelle prime posizioni), si riottiene esattamente $\overline{P}(A) = \min\{(1+\delta)P_0(A), 1\}$, dimostrandone così la coerenza.
 
 
 \nocite{*}
