@@ -374,8 +374,90 @@ Per verificare che tale funzione $\overline{P}$ sia effettivamente coerente quan
 \]
 dove $m \in \{1, \dots, n\}$ rappresenta l'indice di soglia in corrispondenza del quale la somma cumulativa delle probabilità maggiorate raggiunge l'unità. Massimizzando su tutti i possibili ordinamenti di $\Omega$ (ovvero collocando gli elementi di $A$ nelle prime posizioni), si riottiene esattamente $\overline{P}(A) = \min\{(1+\delta)P_0(A), 1\}$, dimostrandone così la coerenza.
 
+\paragraph{Natural Extension}
+Una volta definita una probabilità superiore coerente $\overline{P}$ su una classe di eventi (identificati tramite le rispettive variabili indicatrici $I_A \in \mathcal{D}$), è necessario estenderla a un insieme più ampio $\mathcal{D}' \supset \mathcal{D}$ di variabili aleatorie limitate per poter valutare la rischiosità $\mu(X) = \overline{E}(-X)$ di generiche posizioni finanziarie $X$.
+
+Lo strumento canonico per effettuare tale operazione è la \emph{Natural Extension} $\overline{E}$ di $\overline{P}$ su $\mathcal{D}'$, che rappresenta la più prudente (ovvero la più grande, punto per punto) estensione coerente di $\overline{P}$ su $\mathcal{D}'$. Formalmente, per ogni $X \in \mathcal{D}'$, essa è definita come:
+\[
+\overline{E}(X) = \inf \left\{ \alpha \in \mathbb{R} : \exists \, n \in \mathbb{N},\, Y_1, \dots, Y_n \in \mathcal{D},\, s_1, \dots, s_n \ge 0 \text{ tali che } X - \alpha \le \sum_{i=1}^n s_i (Y_i - \overline{P}(Y_i)) \right\}.
+\]
+
+La Natural Extension gode delle seguenti proprietà fondamentali:
+\begin{enumerate}
+    \item \textbf{Coerenza ed estensione:} $\overline{E}$ è una previsione superiore coerente su $\mathcal{D}'$ e coincide con la valutazione originaria sul dominio di partenza, ossia $\overline{E}(Y) = \overline{P}(Y)$ per ogni $Y \in \mathcal{D}$.
+    \item \textbf{Massima prudenza:} per qualsiasi altra previsione superiore coerente $\overline{P}^*$ su $\mathcal{D}'$ che coincide con $\overline{P}$ su $\mathcal{D}$ (o la domina dall'alto, risulta $\overline{E}(X) \ge \overline{P}^*(X)$ per ogni $X \in \mathcal{D}'$.
+    \item \textbf{Rappresentazione tramite inviluppo:} analogamente alla Proposizione~1.2, $\overline{E}(X)$ coincide con l'inviluppo superiore di tutte le previsioni precise coerenti $P$ dominate da $\overline{P}$ su $\mathcal{D}$:
+    \[
+    \overline{E}(X) = \sup \left\{ P(X) : P \text{ previsione precisa coerente su } \mathcal{D}',\, P(Y) \le \overline{P}(Y) \,\,\forall Y \in \mathcal{D} \right\}.
+    \]
+\end{enumerate}
+Per poter calcolare operativamente la \emph{Natural Extension} nel caso del \emph{Pari-Mutuel Model} (tramite l'integrale di Choquet), è necessario richiamare alcune nozioni preliminari sulla struttura del dominio delle scommesse e sulle proprietà di submodularità delle previsioni superiori.
+
+\begin{definition} % oppure \paragraph{Definizione 3.1.} in base al tuo preambolo
+Un insieme di eventi $\mathcal{A}$ è un \emph{campo} se $\emptyset \in \mathcal{A}$ e, per ogni $A, B \in \mathcal{A}$, si ha $A \lor B \in \mathcal{A}$ e $A^c \in \mathcal{A}$.
+\end{definition}
+
+\begin{definition}
+Sia $\mathcal{A}$ un campo. Una variabile aleatoria $X$ si dice $\mathcal{A}$-\emph{misurabile} se gli eventi $(X > x)$ e $(X < x)$ appartengono ad $\mathcal{A}$ per ogni $x \in \mathbb{R}$.
+\end{definition}
+
+\begin{definition}
+Un insieme di scommesse $\mathcal{S}$ è un \emph{lattice} (o reticolo) se per ogni $X, Y \in \mathcal{S}$ risulta $\max(X, Y) \in \mathcal{S}$ e $\min(X, Y) \in \mathcal{S}$, dove tali operazioni sono definite punto per punto come:
+\[
+\max(X,Y)(\omega) = \max\{X(\omega), Y(\omega)\} \quad \text{e} \quad \min(X,Y)(\omega) = \min\{X(\omega), Y(\omega)\}.
+\]
+\end{definition}
+
+\begin{definition}
+Una previsione superiore $\overline{P}$ definita su un \emph{lattice} $\mathcal{S}$ si dice \emph{2-alternante} (o submodulare) se, per ogni $X, Y \in \mathcal{S}$, soddisfa la condizione:
+\[
+\overline{P}(\max(X,Y)) + \overline{P}(\min(X,Y)) \le \overline{P}(X) + \overline{P}(Y).
+\]
+\end{definition}
+
+Dal punto di vista intuitivo, la proprietà di 2-alternanza riflette un principio di riallocazione dei payoff: riorganizzare i pagamenti delle due posizioni concentrando tutti i valori alti nella scommessa $\max(X,Y)$ e tutti i valori bassi nella scommessa $\min(X,Y)$ elimina la compensazione incrociata tra i due titoli, rendendo le due nuove posizioni comonotone e permettendo quindi una valutazione superiore complessivamente più bassa (o al più uguale) rispetto alla somma delle valutazioni originarie.
+
+
+Definiamo $\mathcal{S}^+$ un $lattice$ di eventi contenente $\emptyset$ e $\Omega$.
+
+\begin{proposition}
+Sia $\bar P$ una previsione superiore 2-alternante su $\mathcal{S}^+$. Allora $\bar P$ è coerente se e solo se$\bar P (\emptyset) = 0$ e $\bar P (\Omega) = 1$.
+\end{proposition}
+
+\begin{proposition}
+    Sia $P$ una probabilità precisa su $\mathcal{S}^+$ e $\phi$ una funzione concava crescente su $[0,1]$ con $\phi(0) = 0$ e $\phi(1) = 1$. Allora la previsione superiore definita da $\bar P(\cdot) = \phi(P(\cdot))$ è 2-alternante.
+\end{proposition}
+La Proposizione precedente ci permette di stabilire in modo alternativo e immediato che la PMM è coerente. Basti osservare che la previsione superiore del PMM è definita come $\bar P(A) = \min\{(1+\delta)P_0(A), 1\}$, dove $P_0$ è una probabilità precisa e la funzione $\phi(x) = \min\{(1+\delta)x, 1\}$ è concava crescente su $[0,1]$ con $\phi(0) = 0$ e $\phi(1) = 1$. Pertanto, per le Proposizioni 3.1 e 3.2, la previsione superiore del PMM è 2-alternante e soddisfa le condizioni di coerenza.
+
+Consideriamo ora una partizione universale $\mathbb{P}_u$ degli stati possibili e denotiamo con $\mathcal{L}(\mathbb{P}_u)$ l'insieme di tutte le scommesse limitate definite su $\mathbb{P}_u$. L'insieme di tutti gli eventi di interesse è dato dall'insieme delle parti $2^{\mathbb{P}_u}$; tuttavia, nella pratica spesso non conosciamo la probabilità superiore $\overline{P}$ sull'intero $2^{\mathbb{P}_u}$, ma soltanto su un suo sottoinsieme più ristretto $\mathcal{S}^+ \subseteq 2^{\mathbb{P}_u}$ (un \emph{lattice} contenente $\emptyset$ e $\Omega$).
+
+Per estendere la valutazione a un qualsiasi evento $B \in 2^{\mathbb{P}_u}$ (anche qualora $B \notin \mathcal{S}^+$), si introduce la \emph{funzione esterna} $\overline{P}^* : 2^{\mathbb{P}_u} \to \mathbb{R}$, definita per ogni $B \in 2^{\mathbb{P}_u}$ come:
+\[
+\overline{P}^*(B) = \inf \left\{ \overline{P}(A) : A \in \mathcal{S}^+,\, B \Rightarrow A \right\}.
+\]
+In termini intuitivi, $\overline{P}^*(B)$ approssima dall'alto l'evento sconosciuto $B$ scegliendo l'evento noto $A \in \mathcal{S}^+$ che lo implica ($B \Rightarrow A$) con la probabilità superiore più stretta possibile.
+
+\begin{definition}
+    Due scommesse $X,Y$ sono $comonotone$ se $X(\omega _1)< X(\omega _2) \implies Y(\omega _1)< Y(\omega _2) $ $\forall \omega _1,\omega _2 \in \mathbb{P}_u$.
+\end{definition}
+\begin{definition}
+    $\bar P $ è $Addittiva$ $Comonotona$ se $\bar P (X+Y) = \bar P (X) + \bar P (Y)$ per ogni coppia di scommesse comonotone $X,Y$ per tutte le scommesse comonotone nel dominio.
+    
+\end{definition}
+Dal punto di vista finanziario, due posizioni comonotone variano sempre nella stessa direzione senza mai compensarsi a vicenda: in tali circostanze viene meno qualsiasi beneficio di diversificazione e la subadditività si riduce a un'uguaglianza esatta.
+Un esempio di posizioni comonotone è dato dal titolo $X$ e un'opzione $call$ $Y$ definita sullo stesso titolo: $Y = \max\{X - K, 0\}$, esse infatti non si compensano mai a vicenda. 
+
+\begin{proposition}
+    Sia $\bar P : \mathcal{S}^+ \to \mathbb{R}$ una probabilità superiore 2-alternante coerente. La sua Estensione Naturale $\bar E$ su $\mathcal{L}$ è data da:
+    \[
+    \bar E (X) = \inf {X} + \int_{\inf {X}}^{\sup {X}} \bar P^* (X>x) \,dx
+    \]
+    
+\end{proposition}
+
+la 2-alternanza impedisce che spingere al massimo le probabilità sugli eventi annidati $\{ X>x \}$ crei contraddizioni o violi i limiti su altri eventi.
 
 \nocite{*}
-\bibliographystyle{unsrt} 
+\bibliographystyle{unsrt}
 \bibliography{bibliografia}
 \end{document}
