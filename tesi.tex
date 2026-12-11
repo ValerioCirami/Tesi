@@ -379,7 +379,7 @@ Una volta definita una probabilità superiore coerente $\overline{P}$ su una cla
 
 Lo strumento canonico per effettuare tale operazione è la \emph{Natural Extension} $\overline{E}$ di $\overline{P}$ su $\mathcal{D}'$, che rappresenta la più prudente (ovvero la più grande, punto per punto) estensione coerente di $\overline{P}$ su $\mathcal{D}'$. Formalmente, per ogni $X \in \mathcal{D}'$, essa è definita come:
 \[
-\overline{E}(X) = \inf \left\{ \alpha \in \mathbb{R} : \exists \, n \in \mathbb{N},\, Y_1, \dots, Y_n \in \mathcal{D},\, s_1, \dots, s_n \ge 0 \text{ tali che } X - \alpha \le \sum_{i=1}^n s_i (Y_i - \overline{P}(Y_i)) \right\}.
+\overline{E}(X) = \inf \left\{ \alpha \in \mathbb{R} : \exists\, n \in \mathbb{N},\; Y_1, \dots, Y_n \in \mathcal{D},\; s_1, \dots, s_n \ge 0 \text{ tali che } \sum_{i=1}^n s_i\big(\overline{P}(Y_i) - Y_i\big) - (\alpha - X) \ge 0 \right\}.
 \]
 
 La Natural Extension gode delle seguenti proprietà fondamentali:
@@ -455,8 +455,7 @@ Un esempio di posizioni comonotone è dato dal titolo $X$ e un'opzione $call$ $Y
     
 \end{proposition}
 
-la 2-alternanza impedisce che spingere al massimo le probabilità sugli eventi annidati $\{ X>x \}$ crei contraddizioni o violi i limiti su altri eventi.
-
+L'integrale al secondo membro (noto come \emph{integrale di Choquet}) consente di calcolare operativamente l'Estensione Naturale scomponendo la scommessa $X$ lungo i suoi livelli di soglia $\{X > x\}$ e massimizzando punto per punto la probabilità di ciascun evento di coda mediante $\bar{P}^*(X > x)$. In generale, poiché $\bar{E}(X)$ è definita come l'estremo superiore di $P(X)$ al variare di un'unica previsione precisa e coerente $P$, l'integrale di Choquet fornisce soltanto un limite superiore a $\bar{E}(X)$. L'ipotesi di \emph{2-alternanza} è ciò che garantisce l'uguaglianza: riscritta nella forma $\bar{P}(A \cup B) - \bar{P}(A) \le \bar{P}(B) - \bar{P}(A \cap B)$, essa impone che gli incrementi marginali di $\bar{P}$ siano decrescenti al crescere degli insiemi. Questa proprietà strutturale assicura che i vincoli superiori sulle unioni e sulle intersezioni non entrino in conflitto tra loro: in tal modo è sempre possibile trovare una singola previsione precisa coerente $P^*$ in grado di raggiungere simultaneamente il massimo $\bar{P}^*(X > x)$ su tutte le soglie $x \in \mathbb{R}$, senza mai violare i limiti imposti da $\bar{P}$ su alcun altro evento.
 \nocite{*}
 \bibliographystyle{unsrt}
 \bibliography{bibliografia}
