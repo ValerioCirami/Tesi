@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex tesi"] 1796932403.4233 "tesi.aux" "tesi.bbl" "tesi" 1796938424.57244 0
+["bibtex tesi"] 0 "tesi.aux" "tesi.bbl" "tesi" 1796983770.77301 -1
   "./bibliografia.bib" 1794319132.94723 790 88fdc439a3fb0ce3d4f69846cabc0499 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/base/unsrt.bst" 1795478400 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "tesi.aux" 1796938424.49391 2391 2403dec2c751f1329e7ee914c49e803f "pdflatex"
+  "tesi.aux" 1796983770.68787 2492 a89f502dbffd4d1d1580ef05ff36a425 "pdflatex"
   (generated)
   "tesi.bbl"
   "tesi.blg"
   (rewritten before read)
-["pdflatex"] 1796938424.32037 "/home/valerio/Desktop/tesi/tesi.tex" "tesi.pdf" "tesi" 1796938424.57258 0
-  "/home/valerio/Desktop/tesi/tesi.tex" 1796938424.13156 38518 b4c7fddc1bca49dc3dce41fb52ea12b8 ""
+["pdflatex"] 1796983770.46566 "/home/valerio/Desktop/tesi/tesi.tex" "tesi.pdf" "tesi" 1796983770.77314 0
+  "/home/valerio/Desktop/tesi/tesi.tex" 1796983770.25618 40443 7d9274ebbfce178f0d78b1b8db785357 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -79,9 +79,9 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1795478400 43785 66587115382950aca692b5f6e3c2fb74 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1795902551 474190 256cafe2304d9e358c8279adff03a343 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795902491 3334178 9574201adc4e12e94da9d157a14f00f7 ""
-  "tesi.aux" 1796938424.49391 2391 2403dec2c751f1329e7ee914c49e803f "pdflatex"
-  "tesi.bbl" 1796932403.45285 645 cdfc8829042ab2cd4cd748c0a41c9fee "bibtex tesi"
-  "tesi.tex" 1796938424.13156 38518 b4c7fddc1bca49dc3dce41fb52ea12b8 ""
+  "tesi.aux" 1796983770.68787 2492 a89f502dbffd4d1d1580ef05ff36a425 "pdflatex"
+  "tesi.bbl" 1796982414.23587 645 cdfc8829042ab2cd4cd748c0a41c9fee "bibtex tesi"
+  "tesi.tex" 1796983770.25618 40443 7d9274ebbfce178f0d78b1b8db785357 ""
   (generated)
   "tesi.aux"
   "tesi.fls"

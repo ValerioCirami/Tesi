@@ -456,6 +456,36 @@ Un esempio di posizioni comonotone è dato dal titolo $X$ e un'opzione $call$ $Y
 \end{proposition}
 
 L'integrale al secondo membro (noto come \emph{integrale di Choquet}) consente di calcolare operativamente l'Estensione Naturale scomponendo la scommessa $X$ lungo i suoi livelli di soglia $\{X > x\}$ e massimizzando punto per punto la probabilità di ciascun evento di coda mediante $\bar{P}^*(X > x)$. In generale, poiché $\bar{E}(X)$ è definita come l'estremo superiore di $P(X)$ al variare di un'unica previsione precisa e coerente $P$, l'integrale di Choquet fornisce soltanto un limite superiore a $\bar{E}(X)$. L'ipotesi di \emph{2-alternanza} è ciò che garantisce l'uguaglianza: riscritta nella forma $\bar{P}(A \cup B) - \bar{P}(A) \le \bar{P}(B) - \bar{P}(A \cap B)$, essa impone che gli incrementi marginali di $\bar{P}$ siano decrescenti al crescere degli insiemi. Questa proprietà strutturale assicura che i vincoli superiori sulle unioni e sulle intersezioni non entrino in conflitto tra loro: in tal modo è sempre possibile trovare una singola previsione precisa coerente $P^*$ in grado di raggiungere simultaneamente il massimo $\bar{P}^*(X > x)$ su tutte le soglie $x \in \mathbb{R}$, senza mai violare i limiti imposti da $\bar{P}$ su alcun altro evento.
+
+\paragraph{Natural Extension del PMM}
+Per brevità possiamo riscrivere l'equazione precedente ponendo $m = \inf X$ e $M = \sup X$. Osserviamo che per ogni $x \ge M$ si ha $\{X > x\} = \emptyset$, quindi: $\bar P (X > x) = 0$; possiamo quindi estendere l'estremo superiore dell'integrale a $+ \infty$.
+\[
+    \bar E(X) = m + \int_{m}^{\infty} \bar P^* (X>x) \,dx = m + \int_{m}^{\infty}\min{\{ (1+ \delta)P(X>x), 1 \}} \,dx
+\]
+Definiamo $\tau \in (0,1)$ in modo che $1-\tau = \frac{1}{1+\delta}$. Il minimo dell'integranda raggiunge il valore $1$ quando:
+\[
+    (1+\delta) P(X>x) \ge 1 \iff P(X>x) \ge \frac{1}{1+\delta} = 1-\tau.
+\]
+Introduciamo il quantile $x_{\tau}$ definito come:.
+\[
+    x_{\tau} = \sup \{ x \in \mathbb{R} : P(X \le x) \le \tau \} = sup \{ x \in \mathbb{R} : P(X > x) \ge 1-\tau \}.
+\]
+Notiamo che $x_\tau \ge m$: infatti per ogni $x<m$ si ha $\{X>x\} = \Omega$, da cui $P(X>x) = 1 \ge 1 - \tau$
+
+Possiamo quindi Riscrivere l'integrale di Choquet come somma di due integrali distinti, separando la regione in cui il minimo assume il valore $1$ da quella in cui esso coincide con $(1+\delta)\bar P(X>x)$:
+\[
+    \bar E(X) = m +  \int_{m}^{x_\tau} 1 \,dx + \int_{x_\tau}^{\infty} (1+\delta) P(X>x) \,dx 
+\]
+Risolvendo il primo integrale, semplificando e portando il fattore $(1+\delta)$ fuori dal secondo integrale, otteniamo:
+\[
+    \bar E(X) = x_\tau + (1+\delta) \int_{x_\tau}^{\infty} P(X>x) \,dx = x_\tau + (1+\delta) \int_{0}^{\infty} P(X-x_\tau > u) \,du
+\]
+Definendo la parte positiva $( X - x_\tau )^+ = \max\{ X - x_\tau, 0 \}$, per ogni $u \ge 0$ l'evento $\{X-x_\tau \}$ coincide con $\{(X-x_\tau)^+ > u \}$. Pertanto l'integrale della funzione di sopravvivenza di una variabile aleatoria non negativa coicide con il suo valore atteso:
+\[
+    \bar E (X) = x_\tau + (1+\delta) \int_{0}^{\infty} P((X-x_\tau)^+ > u) \,du = x_\tau + (1+\delta) P[(X-x_\tau)^+]
+\]
+
+
 \nocite{*}
 \bibliographystyle{unsrt}
 \bibliography{bibliografia}
