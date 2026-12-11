@@ -48,7 +48,7 @@
 \chapter{Misure di Rischio}
 
 
-\paragraph{1.1. Cos'è una misura di rischio}
+\paragraph{Cos'è una misura di rischio}
 
 Una misura di rischio quantifica una variabile aleatoria $X$, per la quale le realizzazioni
 sono 'rischiose' (ovvero possono portare a una perdita), con un numero reale $\mu (X)$. Il 
@@ -340,7 +340,36 @@ I risultati appena esposti permettono di trarre alcune importanti considerazioni
     
     \item \textbf{Prudenza e vincoli normativi:} una maggiore prudenza nella stima del rischio (ovvero la scelta di un $\alpha$ più piccolo) facilita sia l'accantonamento di capitale a riserva sia il rispetto della condizione di assenza di perdita certa. Tuttavia, poiché nella prassi bancaria e regolamentare il livello $\alpha$ viene imposto rigidamente dall'esterno (ad esempio negli Accordi di Basilea), nessun parametro fissato a priori può garantire in assoluto che il $\mathrm{VaR}$ eviti la perdita certa per qualsiasi portafoglio complesso.
 \end{itemize}
+\subsection{Tail Value-at-Risk ($\mathrm{TVaR}_\alpha$)}
 
+Per superare i limiti strutturali del $\mathrm{VaR}_\alpha$ --- in particolare l'insensibilità all'entità delle perdite estreme oltre la soglia quantilica e la violazione degli assiomi di coerenza --- la letteratura finanziaria e attuariale ha introdotto il \emph{Tail Value-at-Risk} (noto anche, nel caso di distribuzioni continue, come \emph{Conditional Value-at-Risk} o \emph{Expected Shortfall}).
+
+Mantenendo la convenzione adottata per il $\mathrm{VaR}_\alpha$, in cui $X$ rappresenta il payoff netto della posizione (con valori negativi associati alle perdite) e $\alpha \in (0, 1)$ indica il livello di significatività della coda sinistra, possiamo introdurre formalmente tale misura in due modi equivalenti.
+
+\begin{definition}[Tail Value-at-Risk]
+Sia $X$ una variabile aleatoria integrabile dotata di distribuzione di probabilità $P$ e sia $\alpha \in (0, 1)$. Il \emph{Tail Value-at-Risk} al livello $\alpha$ è definito come la media dei $\mathrm{VaR}$ su tutti i livelli di coda inferiori o uguali ad $\alpha$:
+\begin{equation}
+\mathrm{TVaR}_\alpha(X) := \frac{1}{\alpha} \int_0^\alpha \mathrm{VaR}_u(X) \, du = -\frac{1}{\alpha} \int_0^\alpha q_u^+(X) \, du.
+\label{eq:tvar_def}
+\end{equation}
+\end{definition}
+
+A differenza del $\mathrm{VaR}_\alpha$, che fotografa esclusivamente il punto di soglia $-q_\alpha^+(X)$, il $\mathrm{TVaR}_\alpha$ aggrega l'intera informazione contenuta nella coda sinistra della distribuzione pesando uniformemente tutti gli scenari peggiori.
+
+\paragraph{Decomposizione tramite eccedenza media (Shortfall).}
+Sviluppando l'integrale nella \eqref{eq:tvar_def} tramite l'integrazione per parti, è possibile esprimere il $\mathrm{TVaR}_\alpha(X)$ in una forma particolarmente utile per il confronto con le previsioni imprecise. Indicando con $L = -X$ la variabile aleatoria delle perdite (dove $L > 0$ denota una perdita) e ponendo $\tau = 1 - \alpha \in (0, 1)$, il quantile superiore $x_\tau$ di $L$ coincide con $\mathrm{VaR}_\alpha(X)$. Si dimostra allora che, per ogni distribuzione (anche discreta o mista):
+\begin{equation}
+\mathrm{TVaR}_\alpha(X) = \mathrm{VaR}_\alpha(X) + \frac{1}{\alpha} \mathbb{E}_P\Big[\big(-X - \mathrm{VaR}_\alpha(X)\big)^+\Big] = x_\tau + \frac{1}{1-\tau} \mathbb{E}_P\big[(L - x_\tau)^+\big],
+\label{eq:tvar_decomp}
+\end{equation}
+dove $(L - x_\tau)^+ = \max\{L - x_\tau, 0\}$ misura l'eccedenza di perdita (lo \emph{shortfall}) oltre la riserva quantilica $\mathrm{VaR}_\alpha(X)$, e il suo valore atteso $\mathrm{ES}_\tau(L) := \mathbb{E}_P[(L - x_\tau)^+]$ è detto \emph{Expected Shortfall} (in senso attuariale).
+
+\paragraph{Confronto con la Conditional Tail Expectation ($\mathrm{CTE}_\alpha$).}
+Quando la funzione di ripartizione $F_L$ della perdita $L = -X$ è continua nel punto $x_\tau = \mathrm{VaR}_\alpha(X)$ (ovvero $P(L > \mathrm{VaR}_\alpha(X)) = \alpha = 1 - \tau$), la \eqref{eq:tvar_decomp} si semplifica nella cosiddetta \emph{Conditional Tail Expectation} ($\mathrm{CTE}_\alpha$), definita come la perdita media attesa condizionata al superamento della soglia di $\mathrm{VaR}$:
+\[
+\mathrm{CTE}_\alpha(X) := \mathbb{E}_P\big[-X \mid -X > \mathrm{VaR}_\alpha(X)\big] = \mathbb{E}_P\big[L \mid L > \mathrm{VaR}_\alpha(X)\big] = \frac{1}{\alpha} \int_{\mathrm{VaR}_\alpha(X)}^{+\infty} y \, f_L(y) \, dy.
+\]
+In presenza di salti discreti nella distribuzione, tuttavia, la $\mathrm{CTE}_\alpha$ può violare la subadditività (esattamente come il $\mathrm{VaR}_\alpha$), mentre la formulazione \eqref{eq:tvar_decomp} del $\mathrm{TVaR}_\alpha$ garantisce sempre il pieno rispetto degli assiomi di coerenza di Artzner et al.~\cite{artzner1999coherent} e gode inoltre dell'additività comonotona.
 \chapter{Pari-Mutuel Model}
 
 Nei capitoli precedenti abbiamo analizzato le proprietà generali delle previsioni superiori $\bar{P}(X)$ definite su insiemi di variabili aleatorie $X$, mostrando come esse consentano di caratterizzare la coerenza e l'assenza di perdita certa delle misure di rischio tramite la relazione $\mu(X) = \bar{P}(-X)$. Per costruire concretamente una misura di rischio coerente, occorre tuttavia disporre di un modello operativo per assegnare tali previsioni superiori.
@@ -379,9 +408,8 @@ Una volta definita una probabilità superiore coerente $\overline{P}$ su una cla
 
 Lo strumento canonico per effettuare tale operazione è la \emph{Natural Extension} $\overline{E}$ di $\overline{P}$ su $\mathcal{D}'$, che rappresenta la più prudente (ovvero la più grande, punto per punto) estensione coerente di $\overline{P}$ su $\mathcal{D}'$. Formalmente, per ogni $X \in \mathcal{D}'$, essa è definita come:
 \[
-\overline{E}(X) = \inf \left\{ \alpha \in \mathbb{R} : \exists\, n \in \mathbb{N},\; Y_1, \dots, Y_n \in \mathcal{D},\; s_1, \dots, s_n \ge 0 \text{ tali che } \sum_{i=1}^n s_i\big(\overline{P}(Y_i) - Y_i\big) - (\alpha - X) \ge 0 \right\}.
+\overline{E}(X) = \inf \Big\{ \alpha \in \mathbb{R} \;\Big|\; \exists\, n \in \mathbb{N},\; Y_1,\dots,Y_n \in \mathcal{D},\; s_1,\dots,s_n \ge 0 : \sum_{i=1}^{n} s_i\big(\overline{P}(Y_i)-Y_i\big) - (\alpha - X) \ge 0 \Big\}.
 \]
-
 La Natural Extension gode delle seguenti proprietà fondamentali:
 \begin{enumerate}
     \item \textbf{Coerenza ed estensione:} $\overline{E}$ è una previsione superiore coerente su $\mathcal{D}'$ e coincide con la valutazione originaria sul dominio di partenza, ossia $\overline{E}(Y) = \overline{P}(Y)$ per ogni $Y \in \mathcal{D}$.
@@ -438,7 +466,7 @@ Per estendere la valutazione a un qualsiasi evento $B \in 2^{\mathbb{P}_u}$ (anc
 In termini intuitivi, $\overline{P}^*(B)$ approssima dall'alto l'evento sconosciuto $B$ scegliendo l'evento noto $A \in \mathcal{S}^+$ che lo implica ($B \Rightarrow A$) con la probabilità superiore più stretta possibile.
 
 \begin{definition}
-    Due scommesse $X,Y$ sono $comonotone$ se $X(\omega _1)< X(\omega _2) \implies Y(\omega _1)< Y(\omega _2) $ $\forall \omega _1,\omega _2 \in \mathbb{P}_u$.
+    Due scommesse $X,Y$ sono $comonotone$ se $X(\omega _1)< X(\omega _2) \implies Y(\omega _1)\le Y(\omega _2) $ $\forall \omega _1,\omega _2 \in \mathbb{P}_u$.
 \end{definition}
 \begin{definition}
     $\bar P $ è $Addittiva$ $Comonotona$ se $\bar P (X+Y) = \bar P (X) + \bar P (Y)$ per ogni coppia di scommesse comonotone $X,Y$ per tutte le scommesse comonotone nel dominio.
@@ -484,7 +512,15 @@ Definendo la parte positiva $( X - x_\tau )^+ = \max\{ X - x_\tau, 0 \}$, per og
 \[
     \bar E (X) = x_\tau + (1+\delta) \int_{0}^{\infty} P((X-x_\tau)^+ > u) \,du = x_\tau + (1+\delta) P[(X-x_\tau)^+]
 \]
+\paragraph{Equivalenza con il Tail Value-at-Risk.}
+Per collegare l'espressione appena ricavata per l'estensione naturale del PMM alla teoria delle misure di rischio sviluppata nei capitoli precedenti, occorre esplicitare la convenzione sui segni. Nei Capitoli~1 e~2 avevamo indicato con $Y$ il payoff netto di una posizione finanziaria (dove i valori negativi rappresentano perdite), definendo la misura di rischio tramite la relazione $\mu(Y) = \overline{E}(-Y)$. Coerentemente con l'impostazione attuariale adottata in \cite{pmm2010}, interpretiamo ora la variabile aleatoria $X = -Y$ come la \emph{perdita} associata alla posizione (cosicché valori positivi di $X$ corrispondono a perdite effettive e la coda destra $\{X > x_\tau\}$ identifica gli scenari avversi). Sotto tale convenzione, valutare la rischiosità $\mu(Y) = \overline{E}(-Y)$ equivale esattamente a calcolare $\overline{E}(X)$ mediante la formula del PMM appena dimostrata, ponendo $\tau = 1 - \alpha \in (0, 1)$.
 
+Osserviamo quindi che nell'espressione di $\overline{E}(X)$ il quantile superiore $x_\tau$ della perdita $X$ coincide con il \emph{Value-at-Risk} al livello $\tau$, ovvero $x_\tau = \mathrm{VaR}_\tau(X)$ (pari a $\mathrm{VaR}_\alpha(Y)$), mentre il valore atteso incondizionato $P[(X - x_\tau)^+]$ misura l'eccedenza media di perdita oltre tale soglia, corrispondente all'\emph{Expected Shortfall} $\mathrm{ES}_\tau(X)$ nella terminologia attuariale. Ricordando che $1 + \delta = \frac{1}{1-\tau}$ e confrontando con la decomposizione del $\mathrm{TVaR}$ ricavata nel Capitolo~2, otteniamo immediatamente:
+\[
+\bar E(X) = x_\tau + (1 + \delta) P\big[(X - x_\tau)^+\big] = \mathrm{VaR}_\tau(X) + \frac{1}{1 - \tau} \mathrm{ES}_\tau(X) = \mathrm{TVaR}_\tau(X).
+\]
+Questo risultato mostra che il \emph{Tail Value-at-Risk} emerge naturalmente come l'estensione naturale su $\mathcal{L}(\mathbb{P}_u)$ del \emph{Pari-Mutuel Model} definito sull'algebra degli eventi: esso costituisce pertanto la misura di rischio coerente meno restrittiva (più prudente) che estende il PMM. \cite{pmm2010}.
+Infine, poiché l'estensione naturale $\overline{E}$ costituisce per definizione una previsione superiore coerente sullo spazio lineare delle scommesse limitate $\mathcal{L}(\mathbb{P}_u)$, dalla Proposizione~1.1 discende immediatamente che il $\mathrm{TVaR}_\tau$ è una misura di rischio coerente nel senso di Artzner et al.~\cite{artzner1999}. In particolare, esso evita sempre la perdita certa e soddisfa la proprietà di subadditività ($\mathrm{TVaR}_\tau(X_1 + X_2) \le \mathrm{TVaR}_\tau(X_1) + \mathrm{TVaR}_\tau(X_2)$), superando così entrambe le criticità strutturali del $\mathrm{VaR}$ analizzate nel Capitolo~2.
 
 \nocite{*}
 \bibliographystyle{unsrt}
