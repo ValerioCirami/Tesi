@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex tesi"] 1796998222.6196 "tesi.aux" "tesi.bbl" "tesi" 1796998473.95521 0
+["bibtex tesi"] 1797079838.02028 "tesi.aux" "tesi.bbl" "tesi" 1797079979.23179 0
   "./bibliografia.bib" 1796997547.69616 1149 d7808655a45b8d7b30538c0a6906ad06 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/base/unsrt.bst" 1795478400 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "tesi.aux" 1796998473.86481 3336 7f5086f38a69601b8d2637e705531aa5 "pdflatex"
+  "tesi.aux" 1797079979.15536 3321 80ac7df98c3336127b0ea88ab123e8ca "pdflatex"
   (generated)
   "tesi.bbl"
   "tesi.blg"
   (rewritten before read)
-["pdflatex"] 1796998473.67039 "/home/valerio/Desktop/tesi/tesi.tex" "tesi.pdf" "tesi" 1796998473.95547 0
-  "/home/valerio/Desktop/tesi/tesi.tex" 1796998473.48679 46906 a6059913a5d05fe76dbe1dd588961bbf ""
+["pdflatex"] 1797079978.9515 "/home/valerio/Desktop/tesi/tesi.tex" "tesi.pdf" "tesi" 1797079979.23193 0
+  "/home/valerio/Desktop/tesi/tesi.tex" 1797079978.771 48711 7f58c2a009127c67f1e41adfba070111 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -39,7 +39,6 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
-  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb" 1248133631 36741 fa121aac0049305630cf160b86157ee4 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb" 1248133631 37166 8ab3487cbe3ab49ebce74c29ea2418db ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
@@ -83,9 +82,9 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1795478400 43785 66587115382950aca692b5f6e3c2fb74 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1795902551 474190 256cafe2304d9e358c8279adff03a343 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795902491 3334178 9574201adc4e12e94da9d157a14f00f7 ""
-  "tesi.aux" 1796998473.86481 3336 7f5086f38a69601b8d2637e705531aa5 "pdflatex"
-  "tesi.bbl" 1796998222.64362 872 28d819e4bc59005a4d5ea5670c0620c7 "bibtex tesi"
-  "tesi.tex" 1796998473.48679 46906 a6059913a5d05fe76dbe1dd588961bbf ""
+  "tesi.aux" 1797079979.15536 3321 80ac7df98c3336127b0ea88ab123e8ca "pdflatex"
+  "tesi.bbl" 1797079838.05242 872 28d819e4bc59005a4d5ea5670c0620c7 "bibtex tesi"
+  "tesi.tex" 1797079978.771 48711 7f58c2a009127c67f1e41adfba070111 ""
   (generated)
   "tesi.aux"
   "tesi.fls"

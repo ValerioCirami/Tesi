@@ -51,15 +51,16 @@
 \paragraph{Cos'è una misura di rischio}
 
 Una misura di rischio quantifica una variabile aleatoria $X$, per la quale le realizzazioni
-sono 'rischiose' (ovvero possono portare a una perdita), con un numero reale $\mu (X)$. Il 
+sono `rischiose' (ovvero possono portare a una perdita), con un numero reale $\mu (X)$. Il 
 numero $\mu (X)$ misura la rischiosità di $X$ e costituisce una base per 
 prendere decisioni riguardanti $X$.
 
 Dopo aver introdotto qualitativamente il concetto, possiamo ora formalizzare la nozione
 dal punto di vista matematico.
+Nel seguito indicheremo con $\Omega$ lo spazio degli stati possibili e assumeremo, salvo diversa indicazione, che tutte le variabili aleatorie considerate siano \emph{limitate} (ovvero funzioni $X: \Omega \to \mathbb{R}$ tali che $\inf X > -\infty$ e $\sup X < +\infty$). Dal punto di vista finanziario tale ipotesi è del tutto naturale, poiché le esposizioni e i payoff reali sono sempre circoscritti da vincoli istituzionali o di bilancio, ed evita complicazioni tecniche legate alla presenza di valori infiniti nella definizione delle previsioni superiori, pur mantenendo inalterata la portata dei risultati principali (estendibili, con opportuni accorgimenti, anche al caso non limitato).
 
 \begin{definition}
-Dato un insieme $D$ di variabili aleatorie, una misura di rischio è una funzione $\mu \colon D \to \mathbb{R}$ che assegna a ogni posizione $X \in D$ un numero reale $\mu(X)$.
+Dato un insieme $D$ di variabili aleatorie limitate, una misura di rischio è una funzione $\mu \colon D \to \mathbb{R}$ che assegna a ogni posizione $X \in D$ un numero reale $\mu(X)$.
 \end{definition}
 Da un punto di vista comportamentale, un agente economico può interpretare $\mu (X)$
 come l'importo minimo che richiederebbe per coprirsi dal rischio $X$. Dunque più
@@ -176,7 +177,7 @@ Una misura di rischio $\mu$ su $D$ è coerente se e solo se esiste un insieme no
 \]
 \end{proposition}
 Dal punto di vista pratico, ogni $P \in \mathcal{P}$ può essere interpretato come uno \textit{scenario} di mercato. La misura coerente seleziona l'aspettativa di perdita nello scenario peggiore, fornendo una giustificazione teorica a metodi industriali come il sistema di margini SPAN e le tecniche di stress test.
-\chapter{VaR}
+\chapter{Value-at-Risk e Tail Value-at-Risk}
 
 Il \textit{VaR} (Value-at-Risk) è una misura di rischio molto popolare la quale non è sempre coerente in quando non è subaddittiva.
 Nella realtà però, in certi casi, non vale neanche la condizione più debole di assenza di perdita certa, rendendolo una misura di rischio non applicabile in certi contesti.
@@ -340,14 +341,14 @@ I risultati appena esposti permettono di trarre alcune importanti considerazioni
     
     \item \textbf{Prudenza e vincoli normativi:} una maggiore prudenza nella stima del rischio (ovvero la scelta di un $\alpha$ più piccolo) facilita sia l'accantonamento di capitale a riserva sia il rispetto della condizione di assenza di perdita certa. Tuttavia, poiché nella prassi bancaria e regolamentare il livello $\alpha$ viene imposto rigidamente dall'esterno (ad esempio negli Accordi di Basilea), nessun parametro fissato a priori può garantire in assoluto che il $\mathrm{VaR}$ eviti la perdita certa per qualsiasi portafoglio complesso.
 \end{itemize}
-\subsection{Tail Value-at-Risk ($\mathrm{TVaR}_\alpha$)}
+\subsection{Tail Value-at-Risk}
 
 Per superare i limiti strutturali del $\mathrm{VaR}_\alpha$ --- in particolare l'insensibilità all'entità delle perdite estreme oltre la soglia quantilica e la violazione degli assiomi di coerenza --- la letteratura finanziaria e attuariale ha introdotto il \emph{Tail Value-at-Risk} (noto anche, nel caso di distribuzioni continue, come \emph{Conditional Value-at-Risk} o \emph{Expected Shortfall}).
 
 Mantenendo la convenzione adottata per il $\mathrm{VaR}_\alpha$, in cui $X$ rappresenta il payoff netto della posizione (con valori negativi associati alle perdite) e $\alpha \in (0, 1)$ indica il livello di significatività della coda sinistra, possiamo introdurre formalmente tale misura in due modi equivalenti.
 
 \begin{definition}[Tail Value-at-Risk]
-Sia $X$ una variabile aleatoria integrabile dotata di distribuzione di probabilità $P$ e sia $\alpha \in (0, 1)$. Il \emph{Tail Value-at-Risk} al livello $\alpha$ è definito come la media dei $\mathrm{VaR}$ su tutti i livelli di coda inferiori o uguali ad $\alpha$:
+Sia $X$ una variabile aleatoria integrabile dotata di distribuzione di probabilità $P$ e sia $\alpha \in (0, 1)$. Il \emph{Tail Value-at-Risk} al livello $\alpha$ ($TVaR_\alpha$) è definito come la media dei $\mathrm{VaR}$ su tutti i livelli di coda inferiori o uguali ad $\alpha$:
 \begin{equation}
 \mathrm{TVaR}_\alpha(X) := \frac{1}{\alpha} \int_0^\alpha \mathrm{VaR}_u(X) \, du = -\frac{1}{\alpha} \int_0^\alpha q_u^+(X) \, du.
 \label{eq:tvar_def}
@@ -519,9 +520,9 @@ Osserviamo quindi che nell'espressione di $\overline{E}(X)$ il quantile superior
 \[
 \bar E(X) = x_\tau + (1 + \delta) P\big[(X - x_\tau)^+\big] = \mathrm{VaR}_\tau(X) + \frac{1}{1 - \tau} \mathrm{ES}_\tau(X) = \mathrm{TVaR}_\tau(X).
 \]
-Questo risultato mostra che il \emph{Tail Value-at-Risk} emerge naturalmente come l'estensione naturale su $\mathcal{L}(\mathbb{P}_u)$ del \emph{Pari-Mutuel Model} definito sull'algebra degli eventi: esso costituisce pertanto la misura di rischio coerente meno restrittiva (più prudente) che estende il PMM. \cite{pmm2010}.
-Infine, poiché l'estensione naturale $\overline{E}$ costituisce per definizione una previsione superiore coerente sullo spazio lineare delle scommesse limitate $\mathcal{L}(\mathbb{P}_u)$, dalla Proposizione~1.1 discende immediatamente che il $\mathrm{TVaR}_\tau$ è una misura di rischio coerente nel senso di Artzner et al.~\cite{artzner1999}. In particolare, esso evita sempre la perdita certa e soddisfa la proprietà di subadditività ($\mathrm{TVaR}_\tau(X_1 + X_2) \le \mathrm{TVaR}_\tau(X_1) + \mathrm{TVaR}_\tau(X_2)$), superando così entrambe le criticità strutturali del $\mathrm{VaR}$ analizzate nel Capitolo~2.
+Questo risultato offre inoltre una chiara interpretazione comportamentale e prudenziale del \emph{Tail Value-at-Risk}. Per definizione, infatti, la \emph{Natural Extension} $\overline{E}$ rappresenta l'estensione coerente meno restrittiva (ossia la più conservativa) compatibile con le valutazioni iniziali assegnate sugli eventi~\cite{pmm2010}. Identificare $\mathrm{TVaR}_\tau(X) = \overline{E}(X)$ significa dunque dimostrare che il $\mathrm{TVaR}$ coincide esattamente con il prezzo massimo di riserva — ovvero il requisito minimo di capitale — che un regolatore o un agente razionale dovrebbe imporre a fronte di una perdita $X$ quando l'incertezza probabilistica sugli eventi viene modellata secondo il criterio prudenziale di un \emph{bookmaker} che applica un fattore di caricamento $\delta = \frac{\tau}{1-\tau}$. In altri termini, il $\mathrm{TVaR}_\tau$ non viene introdotto ad hoc per correggere i difetti del $\mathrm{VaR}$, ma emerge endogenamente come la valutazione più cauta deducibile dal modello PMM.
 
+In virtù della formulazione basata sui guadagni ammissibili sviluppata nel Capitolo~1, la coerenza nel senso di Walley di tale estensione è garantita su qualunque sottoinsieme $\mathcal{D}' \subseteq \mathcal{L}(\mathbb{P}_u)$ di posizioni ammissibili, anche privo di struttura lineare (come accade in presenza di vincoli di portafoglio o divieti di vendita allo scoperto). Quando poi si considera l'intero spazio lineare delle scommesse limitate $\mathcal{L}(\mathbb{P}_u)$, dalla Proposizione~1.1 discende immediatamente che il $\mathrm{TVaR}_\tau$ costituisce una misura di rischio coerente anche nel senso classico di Artzner et al.~\cite{artzner1999coherent}: esso evita sempre la perdita certa, soddisfa la subadditività ($\mathrm{TVaR}_\tau(X_1 + X_2) \le \mathrm{TVaR}_\tau(X_1) + \mathrm{TVaR}_\tau(X_2)$) e rappresenta l'unica estensione coerente del PMM a preservare l'additività comonotona, superando così entrambe le criticità strutturali del $\mathrm{VaR}$ analizzate nel Capitolo~2.
 \nocite{*}
 \bibliographystyle{unsrt}
 \bibliography{bibliografia}
