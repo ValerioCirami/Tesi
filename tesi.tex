@@ -94,9 +94,9 @@ Ciò nonostante, questa condizione risulta troppo debole: infatti, non impedisce
 
 \begin{definition}[Previsioni superiori coerenti]
 Dato un insieme non vuoto di variabili aleatorie $D$, un'applicazione $\bar{P} \colon D \to \mathbb{R}$ è una \textit{previsione superiore coerente} se, per ogni $n \in \mathbb{N}$, per ogni $X_0, X_1, \dots, X_n \in D$ e per ogni scalare non negativo $s_0, s_1, \dots, s_n \ge 0$, definito
-\[
+\begin{equation}\label{eq:guadagno_coerente}
 \bar{G} = \sum_{i=1}^n s_i \bigl( \bar{P}(X_i) - X_i \bigr) - s_0 \bigl( \bar{P}(X_0) - X_0 \bigr)
-\]
+\end{equation}
 risulta che $\sup \bar{G} \ge 0$.
 \end{definition}
 
@@ -172,9 +172,9 @@ soddisfa la condizione $\sup G \ge 0$.
 
 \begin{proposition}[Inviluppo superiore]
 Una misura di rischio $\mu$ su $D$ è coerente se e solo se esiste un insieme non vuoto $\mathcal{P}$ di previsioni precise coerenti su $D^*$ tale che:
-\[
+\begin{equation}\label{eq:inviluppo_superiore}
 \mu(X) = \sup_{P \in \mathcal{P}} P(-X), \quad \forall X \in D.
-\]
+\end{equation}
 \end{proposition}
 Dal punto di vista pratico, ogni $P \in \mathcal{P}$ può essere interpretato come uno \textit{scenario} di mercato. La misura coerente seleziona l'aspettativa di perdita nello scenario peggiore, fornendo una giustificazione teorica a metodi industriali come il sistema di margini SPAN e le tecniche di stress test.
 \chapter{Value-at-Risk e Tail Value-at-Risk}
@@ -190,9 +190,9 @@ Partiamo definendo formalmente il $VaR_\alpha$ (si veda Artzner et al.~\cite{art
 Definiamo quindi
 \[
 q_\alpha^+(X) = \inf \{ x : P(X \le x) > \alpha \}\]
-\[
+\begin{equation}\label{eq:def_var}
 \ \mathrm{VaR}_\alpha (X) = -q_\alpha ^+ (X)
-\]
+\end{equation}
 \end{definition}
 
 Poiché la variabile $X$ rappresenta il payoff netto della posizione (in cui i valori negativi indicano perdite), il quantile $q_\alpha^+(X)$ per valori ridotti di $\alpha$ assume tipicamente segno negativo. Di conseguenza, il segno meno nella definizione garantisce che il $\mathrm{VaR}$ sia espresso come una quantità positiva, quantificando l'entità monetaria della perdita potenziale.
@@ -390,9 +390,9 @@ A meno di un fattore di scala $(1-\tau)$, i due approcci sono matematicamente eq
 Dal punto di vista della teoria delle probabilità imprecise, la probabilità superiore $\overline{P}$ così definita soddisfa la condizione di \textit{avoiding sure loss} (evita perdite certe), poiché domina la probabilità additiva di partenza $P_0$ ($\overline{P}(A) \ge P_0(A)$ per ogni $A$). Pertanto, uno scommettitore non può costruire un sistema di scommesse semplici (``vincenti'') che gli garantisca un profitto certo contro il banco.
 
 Tuttavia, $\overline{P}$ risulta \textit{incoerente} qualora esista un evento $A$ tale che $P_0(A) > 1 - \tau$, poiché in tal caso si otterrebbe $\overline{P}(A) > 1$. In una simile circostanza, puntare sull'evento $A$ comporterebbe una perdita certa per lo scommettitore (e nei mercati reali, come gli ippodromi, la pressione delle puntate sugli altri esiti tenderebbe naturalmente a far scendere il prezzo $\overline{P}(A)$ al di sotto di $1$). Per garantire formalmente la coerenza matematica del modello, si ridefinisce quindi la probabilità superiore del PMM troncandone il valore superiore a $1$:
-\[
+\begin{equation}\label{eq:pm_model}
     \overline{P}(A) = \min\big\{(1 + \delta)P_0(A), \, 1\big\}.
-\]
+\end{equation}
 
 Per verificare che tale funzione $\overline{P}$ sia effettivamente coerente quando definita sui sottoinsiemi $A$ di uno spazio finito $\Omega = \{\omega_1, \dots, \omega_n\}$, è sufficiente osservare che essa coincide con l'inviluppo superiore di una famiglia di distribuzioni di probabilità additive $P$. Nello specifico, considerando tutti i possibili ordinamenti $\omega_1, \dots, \omega_n$ degli elementi di $\Omega$, ciascuna distribuzione $P$ della classe si costruisce assegnando:
 \[
@@ -408,16 +408,20 @@ dove $m \in \{1, \dots, n\}$ rappresenta l'indice di soglia in corrispondenza de
 Una volta definita una probabilità superiore coerente $\overline{P}$ su una classe di eventi (identificati tramite le rispettive variabili indicatrici $I_A \in \mathcal{D}$), è necessario estenderla a un insieme più ampio $\mathcal{D}' \supset \mathcal{D}$ di variabili aleatorie limitate per poter valutare la rischiosità $\mu(X) = \overline{E}(-X)$ di generiche posizioni finanziarie $X$.
 
 Lo strumento canonico per effettuare tale operazione è la \emph{Natural Extension} $\overline{E}$ di $\overline{P}$ su $\mathcal{D}'$, che rappresenta la più prudente (ovvero la più grande, punto per punto) estensione coerente di $\overline{P}$ su $\mathcal{D}'$. Formalmente, per ogni $X \in \mathcal{D}'$, essa è definita come:
-\[
-\overline{E}(X) = \inf \Big\{ \alpha \in \mathbb{R} \;\Big|\; \exists\, n \in \mathbb{N},\; Y_1,\dots,Y_n \in \mathcal{D},\; s_1,\dots,s_n \ge 0 : \sum_{i=1}^{n} s_i\big(\overline{P}(Y_i)-Y_i\big) - (\alpha - X) \ge 0 \Big\}.
-\]
+\begin{equation}
+\label{eq:nat_ext}
+\begin{aligned}
+\bar{E}(X) = \inf \Big\{ & \alpha \in \mathbb{R} \;\Big|\; \exists\, n \in \mathbb{N},\; Y_1,\dots,Y_n \in \mathcal{D},\; s_1,\dots,s_n \ge 0 : \\
+& \sum_{i=1}^{n} s_i\big(\bar{P}(Y_i)-Y_i\big) - (\alpha - X) \ge 0 \Big\}.
+\end{aligned}
+\end{equation}
 La Natural Extension gode delle seguenti proprietà fondamentali:
 \begin{enumerate}
-    \item \textbf{Coerenza ed estensione:} $\overline{E}$ è una previsione superiore coerente su $\mathcal{D}'$ e coincide con la valutazione originaria sul dominio di partenza, ossia $\overline{E}(Y) = \overline{P}(Y)$ per ogni $Y \in \mathcal{D}$.
-    \item \textbf{Massima prudenza:} per qualsiasi altra previsione superiore coerente $\overline{P}^*$ su $\mathcal{D}'$ che coincide con $\overline{P}$ su $\mathcal{D}$ (o la domina dall'alto, risulta $\overline{E}(X) \ge \overline{P}^*(X)$ per ogni $X \in \mathcal{D}'$.
-    \item \textbf{Rappresentazione tramite inviluppo:} analogamente alla Proposizione~1.2, $\overline{E}(X)$ coincide con l'inviluppo superiore di tutte le previsioni precise coerenti $P$ dominate da $\overline{P}$ su $\mathcal{D}$:
+    \item \textbf{Coerenza ed estensione:} $\bar{E}$ è una previsione superiore coerente su $\mathcal{D}'$ e coincide con la valutazione originaria sul dominio di partenza, ossia $\bar{E}(Y) = \bar{P}(Y)$ per ogni $Y \in \mathcal{D}$.
+    \item \textbf{Massima prudenza:} per qualsiasi altra previsione superiore coerente $\bar{P}^*$ su $\mathcal{D}'$ che coincide con $\bar{P}$ su $\mathcal{D}$ (o la domina dall'alto, risulta $\bar{E}(X) \ge \bar{P}^*(X)$ per ogni $X \in \mathcal{D}'$.
+    \item \textbf{Rappresentazione tramite inviluppo:} analogamente alla Proposizione~1.2, $\bar{E}(X)$ coincide con l'inviluppo superiore di tutte le previsioni precise coerenti $P$ dominate da $\bar{P}$ su $\mathcal{D}$:
     \[
-    \overline{E}(X) = \sup \left\{ P(X) : P \text{ previsione precisa coerente su } \mathcal{D}',\, P(Y) \le \overline{P}(Y) \,\,\forall Y \in \mathcal{D} \right\}.
+    \bar{E}(X) = \sup \left\{ P(X) : P \text{ previsione precisa coerente su } \mathcal{D}',\, P(Y) \le \bar{P}(Y) \,\,\forall Y \in \mathcal{D} \right\}.
     \]
 \end{enumerate}
 Per poter calcolare operativamente la \emph{Natural Extension} nel caso del \emph{Pari-Mutuel Model} (tramite l'integrale di Choquet), è necessario richiamare alcune nozioni preliminari sulla struttura del dominio delle scommesse e sulle proprietà di submodularità delle previsioni superiori.
@@ -440,7 +444,7 @@ Un insieme di scommesse $\mathcal{S}$ è un \emph{lattice} (o reticolo) se per o
 \begin{definition}
 Una previsione superiore $\overline{P}$ definita su un \emph{lattice} $\mathcal{S}$ si dice \emph{2-alternante} (o submodulare) se, per ogni $X, Y \in \mathcal{S}$, soddisfa la condizione:
 \[
-\overline{P}(\max(X,Y)) + \overline{P}(\min(X,Y)) \le \overline{P}(X) + \overline{P}(Y).
+\bar{P}(\max(X,Y)) + \bar{P}(\min(X,Y)) \le \bar{P}(X) + \bar{P}(Y).
 \]
 \end{definition}
 
@@ -462,9 +466,9 @@ Consideriamo ora una partizione universale $\mathbb{P}_u$ degli stati possibili 
 
 Per estendere la valutazione a un qualsiasi evento $B \in 2^{\mathbb{P}_u}$ (anche qualora $B \notin \mathcal{S}^+$), si introduce la \emph{funzione esterna} $\overline{P}^* : 2^{\mathbb{P}_u} \to \mathbb{R}$, definita per ogni $B \in 2^{\mathbb{P}_u}$ come:
 \[
-\overline{P}^*(B) = \inf \left\{ \overline{P}(A) : A \in \mathcal{S}^+,\, B \Rightarrow A \right\}.
+\bar{P}^*(B) = \inf \left\{ \bar{P}(A) : A \in \mathcal{S}^+,\, B \Rightarrow A \right\}.
 \]
-In termini intuitivi, $\overline{P}^*(B)$ approssima dall'alto l'evento sconosciuto $B$ scegliendo l'evento noto $A \in \mathcal{S}^+$ che lo implica ($B \Rightarrow A$) con la probabilità superiore più stretta possibile.
+In termini intuitivi, $\bar{P}^*(B)$ approssima dall'alto l'evento sconosciuto $B$ scegliendo l'evento noto $A \in \mathcal{S}^+$ che lo implica ($B \Rightarrow A$) con la probabilità superiore più stretta possibile.
 
 \begin{definition}
     Due scommesse $X,Y$ sono $comonotone$ se $X(\omega _1)< X(\omega _2) \implies Y(\omega _1)\le Y(\omega _2) $ $\forall \omega _1,\omega _2 \in \mathbb{P}_u$.
@@ -478,9 +482,9 @@ Un esempio di posizioni comonotone è dato dal titolo $X$ e un'opzione $call$ $Y
 
 \begin{proposition}
     Sia $\bar P : \mathcal{S}^+ \to \mathbb{R}$ una probabilità superiore 2-alternante coerente. La sua Estensione Naturale $\bar E$ su $\mathcal{L}$ è data da:
-    \[
+    \begin{equation}\label{eq:choquet_integral}
     \bar E (X) = \inf {X} + \int_{\inf {X}}^{\sup {X}} \bar P^* (X>x) \,dx
-    \]
+    \end{equation}
     
 \end{proposition}
 
@@ -510,16 +514,16 @@ Risolvendo il primo integrale, semplificando e portando il fattore $(1+\delta)$ 
     \bar E(X) = x_\tau + (1+\delta) \int_{x_\tau}^{\infty} P(X>x) \,dx = x_\tau + (1+\delta) \int_{0}^{\infty} P(X-x_\tau > u) \,du
 \]
 Definendo la parte positiva $( X - x_\tau )^+ = \max\{ X - x_\tau, 0 \}$, per ogni $u \ge 0$ l'evento $\{X-x_\tau \}$ coincide con $\{(X-x_\tau)^+ > u \}$. Pertanto l'integrale della funzione di sopravvivenza di una variabile aleatoria non negativa coicide con il suo valore atteso:
-\[
+\begin{equation}\label{eq:choquet_tvar}
     \bar E (X) = x_\tau + (1+\delta) \int_{0}^{\infty} P((X-x_\tau)^+ > u) \,du = x_\tau + (1+\delta) P[(X-x_\tau)^+]
-\]
+\end{equation}
 \paragraph{Equivalenza con il Tail Value-at-Risk.}
 Per collegare l'espressione appena ricavata per l'estensione naturale del PMM alla teoria delle misure di rischio sviluppata nei capitoli precedenti, occorre esplicitare la convenzione sui segni. Nei Capitoli~1 e~2 avevamo indicato con $Y$ il payoff netto di una posizione finanziaria (dove i valori negativi rappresentano perdite), definendo la misura di rischio tramite la relazione $\mu(Y) = \overline{E}(-Y)$. Coerentemente con l'impostazione attuariale adottata in \cite{pmm2010}, interpretiamo ora la variabile aleatoria $X = -Y$ come la \emph{perdita} associata alla posizione (cosicché valori positivi di $X$ corrispondono a perdite effettive e la coda destra $\{X > x_\tau\}$ identifica gli scenari avversi). Sotto tale convenzione, valutare la rischiosità $\mu(Y) = \overline{E}(-Y)$ equivale esattamente a calcolare $\overline{E}(X)$ mediante la formula del PMM appena dimostrata, ponendo $\tau = 1 - \alpha \in (0, 1)$.
 
 Osserviamo quindi che nell'espressione di $\overline{E}(X)$ il quantile superiore $x_\tau$ della perdita $X$ coincide con il \emph{Value-at-Risk} al livello $\tau$, ovvero $x_\tau = \mathrm{VaR}_\tau(X)$ (pari a $\mathrm{VaR}_\alpha(Y)$), mentre il valore atteso incondizionato $P[(X - x_\tau)^+]$ misura l'eccedenza media di perdita oltre tale soglia, corrispondente all'\emph{Expected Shortfall} $\mathrm{ES}_\tau(X)$ nella terminologia attuariale. Ricordando che $1 + \delta = \frac{1}{1-\tau}$ e confrontando con la decomposizione del $\mathrm{TVaR}$ ricavata nel Capitolo~2, otteniamo immediatamente:
-\[
+\begin{equation}\label{eq:tvar_pmm}
 \bar E(X) = x_\tau + (1 + \delta) P\big[(X - x_\tau)^+\big] = \mathrm{VaR}_\tau(X) + \frac{1}{1 - \tau} \mathrm{ES}_\tau(X) = \mathrm{TVaR}_\tau(X).
-\]
+\end{equation}
 Questo risultato offre inoltre una chiara interpretazione comportamentale e prudenziale del \emph{Tail Value-at-Risk}. Per definizione, infatti, la \emph{Natural Extension} $\overline{E}$ rappresenta l'estensione coerente meno restrittiva (ossia la più conservativa) compatibile con le valutazioni iniziali assegnate sugli eventi~\cite{pmm2010}. Identificare $\mathrm{TVaR}_\tau(X) = \overline{E}(X)$ significa dunque dimostrare che il $\mathrm{TVaR}$ coincide esattamente con il prezzo massimo di riserva — ovvero il requisito minimo di capitale — che un regolatore o un agente razionale dovrebbe imporre a fronte di una perdita $X$ quando l'incertezza probabilistica sugli eventi viene modellata secondo il criterio prudenziale di un \emph{bookmaker} che applica un fattore di caricamento $\delta = \frac{\tau}{1-\tau}$. In altri termini, il $\mathrm{TVaR}_\tau$ non viene introdotto ad hoc per correggere i difetti del $\mathrm{VaR}$, ma emerge endogenamente come la valutazione più cauta deducibile dal modello PMM.
 
 In virtù della formulazione basata sui guadagni ammissibili sviluppata nel Capitolo~1, la coerenza nel senso di Walley di tale estensione è garantita su qualunque sottoinsieme $\mathcal{D}' \subseteq \mathcal{L}(\mathbb{P}_u)$ di posizioni ammissibili, anche privo di struttura lineare (come accade in presenza di vincoli di portafoglio o divieti di vendita allo scoperto). Quando poi si considera l'intero spazio lineare delle scommesse limitate $\mathcal{L}(\mathbb{P}_u)$, dalla Proposizione~1.1 discende immediatamente che il $\mathrm{TVaR}_\tau$ costituisce una misura di rischio coerente anche nel senso classico di Artzner et al.~\cite{artzner1999coherent}: esso evita sempre la perdita certa, soddisfa la subadditività ($\mathrm{TVaR}_\tau(X_1 + X_2) \le \mathrm{TVaR}_\tau(X_1) + \mathrm{TVaR}_\tau(X_2)$) e rappresenta l'unica estensione coerente del PMM a preservare l'additività comonotona, superando così entrambe le criticità strutturali del $\mathrm{VaR}$ analizzate nel Capitolo~2.
